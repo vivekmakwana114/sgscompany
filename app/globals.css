@@ -1,8 +1,33 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap");
 @import "tailwindcss";
 
+
 :root {
-  --background: #ffffff;
+  --background: #fafafa;
   --foreground: #171717;
+  --font-timesnow: "Google Sans Flex", sans-serif;
+}
+
+@theme {
+  /* orange */
+  --color-primary: #ff5a1f;
+  /* grey */
+  --color-secondary: #666666;
+  /* black */
+  --color-black: #000000;
+  /* pure white */
+  --color-white: #ffffff;
+  /* border- white */
+  --color-border: #eeeeee;
+  /* dark section - greyish white */
+  --color-dark-sec: #f1f1f1;
+  /* body color artboard - bg */
+  --color-art-board: #fafafa;
+
+  /* fonts */
+  --font-heading: var(--font-montserrat);
+  --font-body: var(--font-inter);
+  --font-testimonial: var(--font-timesnow);
 }
 
 @theme inline {
@@ -10,6 +35,21 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+/* Heading */
+.h1 {
+  @apply font-heading font-semibold text-[64px] leading-[88px] tracking-[0.01em];
+}
+
+/* Description */
+.desc {
+  @apply font-body font-medium text-[20px] leading-9 tracking-[0.005em];
+}
+
+/* Testimonial */
+.testimonial {
+  @apply font-testimonial font-semibold italic text-[26px] leading-9 tracking-[0.005em];
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,7 +60,9 @@
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
 }
