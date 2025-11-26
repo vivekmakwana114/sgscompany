@@ -2,6 +2,7 @@
 export default {
     home: '/',
     products: '/products',
+    industries: '/industries',
     productsSlug: '/products/id',
     industriesUpdates: '/industries-updates',
     about: '/about',

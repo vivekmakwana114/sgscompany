@@ -5,94 +5,124 @@ import routes from "@/app/routes";
 import {
   industriesData,
   productCategories,
-  productListColumn1,
-  productListColumn2,
   productAd,
+  products,
 } from "@/data/dropdownData";
+import { useState } from "react";
 
 export const Dropdown = ({ label }: { label: string }) => {
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+
+  const filteredProducts = activeCategory
+    ? products.filter((p) => p.category === activeCategory)
+    : products;
+
+  // Industries dropdown
   if (label === "Industries We Serve") {
     return (
-      <div className="absolute left-0 mt-3 w-[600px] bg-white rounded-lg shadow-lg p-5 z-50">
-        <h4 className="text-secondary font-semibold mb-3">Industries</h4>
+      <div className="fixed bg-art-board top-18 rounded-b-lg shadow-lg px-[60px] py-10 z-50 w-max max-w-[95vw] min-w-[900px] mx-auto">
+        <h4 className="text-sm text-secondary  gap-2">Industries We Serve</h4>
 
-        <div className="grid grid-cols-3 gap-4">
-          {industriesData.map((item, i) => (
-            <div key={i} className="flex items-center gap-3 p-2 hover:bg-gray-100 rounded-md cursor-pointer">
-              <Image src={item.icon} width={28} height={28} alt={item.label} />
-              <p className="text-sm text-secondary">{item.label}</p>
+        <div className="grid grid-cols-3 gap-2">
+          {industriesData?.map((item, i) => (
+            <div
+              key={i}
+              className="flex items-center gap-3 p-5 hover:bg-gray-100 border border-transparent hover:border-primary rounded-md cursor-pointer"
+            >
+              <Image src={item?.icon} width={28} height={28} alt={item?.label} />
+              <p className="font-heading font-medium text-sm text-black hover:text-primary">{item?.label}</p>
             </div>
           ))}
         </div>
 
         <Link
-          href={routes?.home}
-          className="mt-4 block text-center text-primary font-semibold hover:underline"
+          href={routes?.industries}
+          className="mt-4 block text-center text-primary font-medium hover:underline"
         >
-          View All Industries →
+          <span className="font-desc font-medium flex flex-1 gap-2">
+            View All Industries
+            <Image src="/assets/icon/arrowUp.svg" width={10} height={10} alt="View All Industries" />
+          </span>
         </Link>
       </div>
     );
   }
 
+  // Products dropdown
   if (label === "Our Products") {
     return (
-      <div className="absolute left-0 mt-3 w-[950px] bg-white rounded-lg shadow-lg p-5 z-50 grid grid-cols-4 gap-6">
+      <div className="fixed left-0 top-18 right-0 w-full bg-art-board shadow-xl z-50 grid grid-cols-4 gap-5 p-5 rounded-b-lg items-stretch">
 
-        {/* Column 1 - Categories */}
-        <div>
-          <h4 className="text-secondary font-semibold mb-3">Categories</h4>
+        {/* Categories Column */}
+        <div className="flex flex-col pl-15">
+          <h4 className="font-heading font-medium text-secondary mb-4">Categories</h4>
           <div className="flex flex-col gap-2">
-            {productCategories.map((cat, i) => (
-              <p key={i} className="text-sm text-secondary hover:text-primary cursor-pointer">
+            {productCategories?.map((cat, i) => (
+              <button
+                key={i}
+                onMouseEnter={() => setActiveCategory(cat)}
+                className={`font-heading font-medium relative text-left py-2 px-2 border border-transparent rounded-md hover:text-primary hover:border-primary hover:bg-gray-100 flex justify-between items-center ${activeCategory === cat ? "text-primary border-primary" : "text-secondary"
+                  }`}
+              >
                 {cat}
-              </p>
+                {activeCategory === cat && <span className="text-orange-500 font-bold ml-2">&rarr;</span>}
+              </button>
             ))}
           </div>
         </div>
 
-        {/* Column 2 - Product List A */}
-        <div>
-          <h4 className="text-secondary font-semibold mb-3">Products</h4>
-          <div className="flex flex-col gap-3">
-            {productListColumn1.map((product, i) => (
-              <div key={i} className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-md cursor-pointer">
-                <Image src={product.icon} width={30} height={30} alt={product.label} />
-                <p className="text-sm text-secondary">{product.label}</p>
+        {/* Products Column */}
+        <div className="col-span-2 flex flex-col">
+          <h4 className="font-heading font-medium text-secondary mb-4">Products</h4>
+          <div className="grid grid-cols-2 gap-3">
+            {filteredProducts?.map((p, i) => (
+              <div
+                key={i}
+                className="font-heading font-medium flex items-center gap-3 px-4 py-2 border border-transparent rounded-md cursor-pointer text-black hover:text-primary hover:border-primary hover:bg-gray-100"
+              >
+                <Image src={p?.icon} width={28} height={28} alt={p?.label} />
+                <p>{p?.label}</p>
               </div>
             ))}
           </div>
-        </div>
-
-        {/* Column 3 - Product List B */}
-        <div className="flex flex-col gap-3 pt-8">
-          {productListColumn2.map((product, i) => (
-            <div key={i} className="flex items-center gap-3 hover:bg-gray-100 p-2 rounded-md cursor-pointer">
-              <Image src={product.icon} width={30} height={30} alt={product.label} />
-              <p className="text-sm text-secondary">{product.label}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Column 4 - Advertisement */}
-        <div className="flex flex-col gap-3">
-          <Image
-            src={productAd.image}
-            width={240}
-            height={140}
-            alt="Advertisement"
-            className="rounded-md object-cover"
-          />
-
-          <h4 className="font-semibold text-secondary">{productAd.title}</h4>
-          <p className="text-sm text-secondary">{productAd.description}</p>
 
           <Link
-            href={productAd.link}
-            className="text-primary font-semibold hover:underline"
+            href={routes?.products}
+            className="text-primary font-semibold mt-6 hover:underline"
           >
-            Read More →
+            <span className="font-desc font-medium flex flex-1 gap-2">
+              View All Products
+              <Image src="/assets/icon/arrowUp.svg" width={10} height={10} alt="View All Products" />
+            </span>
           </Link>
+        </div>
+
+
+        {/* <div className="bg-dark-sec p-5 rounded-lg flex flex-col h-full justify-between"> */}
+        <div className="bg-dark-sec pt-10 pr-10 pl-10 pb-4 rounded-lg flex flex-col h-full justify-between">
+
+          <Image
+            src={productAd?.image}
+            width={259}
+            height={279}
+            className="rounded-lg object-cover"
+            alt="Featured"
+          />
+          <h4 className="font-heading font-medium text-lg text-black mt-4">{productAd?.title}</h4>
+          <p className=" font-desc font-medium text-sm text-secondary mt-2 text-wrap">{productAd?.description}</p>
+
+          <button className="flex flex-1">
+            <Link
+              href={productAd?.link}
+              className="mt-4 inline-block px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-dark"
+            >
+              <span className="font-desc font-medium flex flex-1 gap-2">
+                Read More
+                <Image src="/assets/icon/arrowRight.svg" width={20} height={20} alt="Read More" />
+              </span>
+            </Link>
+          </button>
+
         </div>
       </div>
     );
@@ -100,8 +130,8 @@ export const Dropdown = ({ label }: { label: string }) => {
 
   // Default fallback
   return (
-    <div className="absolute left-0 mt-2 w-56 bg-white rounded-md shadow-lg p-3 z-50">
-      <p className="text-secondary text-sm">Dropdown Content Coming Soon...</p>
+    <div>
+      <p className="font-heading font-medium text-secondary text-sm">Dropdown Content Coming Soon...</p>
     </div>
   );
 };
