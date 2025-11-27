@@ -7,6 +7,7 @@ import { Dropdown } from "./Dropdown";
 import { usePathname } from "next/navigation";
 import routes from "@/app/routes";
 import MobileMenu from "./MobileMenu";
+import QuoteModal from "./QuoteModal";
 
 
 const navBarItems = [
@@ -23,6 +24,8 @@ export default function Header() {
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [quoteModalOpen, setQuoteModalOpen] = useState(false);
+
 
     useEffect(() => {
         if (!isHome) return;
@@ -33,6 +36,14 @@ export default function Header() {
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, [isHome]);
+
+    useEffect(() => {
+        const handler = () => setQuoteModalOpen(true);
+        window.addEventListener("openQuoteModal", handler);
+
+        return () => window.removeEventListener("openQuoteModal", handler);
+    }, []);
+
 
     const headerClasses =
         isHome && !scrolled
@@ -96,8 +107,8 @@ export default function Header() {
                 </nav>
 
                 <div className="flex-1 flex justify-end items-center gap-3">
-                    <Link
-                        href={routes?.getQuote}
+                    <button
+                        onClick={() => setQuoteModalOpen(true)}
                         className="px-4 py-2 rounded-md font-medium transition bg-primary text-white hover:bg-primary/80 whitespace-nowrap text-sm md:text-base"
                     >
                         <span className="flex items-center gap-2">
@@ -106,7 +117,7 @@ export default function Header() {
                                 <Image src="/assets/icon/arrowRight.svg" width={20} height={20} alt="Get a Quote" />
                             </span>
                         </span>
-                    </Link>
+                    </button>
 
                     <button className="lg:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
                         <Image
@@ -117,13 +128,15 @@ export default function Header() {
                             className={isHome && !scrolled ? "" : "invert"}
                         />
                     </button>
-
                 </div>
 
             </div>
             {mobileMenuOpen && (
                 <MobileMenu onClose={() => setMobileMenuOpen(false)} />
             )}
+    
+            <QuoteModal open={quoteModalOpen} onClose={() => setQuoteModalOpen(false)} />
+
         </header>
     );
 }

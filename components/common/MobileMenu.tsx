@@ -34,7 +34,6 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
                 {navBarItems.map((item) => (
                     <div key={item.label} className="w-full">
 
-                        {/* With dropdown */}
                         {item.dropdown ? (
                             <>
                                 <button
@@ -52,7 +51,6 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
                                     <ChevronDown size={16} />
                                 </button>
 
-                                {/* Stacked dropdown content */}
                                 {openSection === item.label && (
                                     <div className="pl-2 py-2">
                                         <Dropdown label={item.label} />
@@ -71,9 +69,12 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
                     </div>
                 ))}
 
-                <Link
-                    href={routes.getQuote}
-                    onClick={onClose}
+                <button
+                    onClick={() => {
+                        onClose();
+                        window.dispatchEvent(new CustomEvent("openQuoteModal"));
+                    }}
+                    // onClick={onClose}
                     className="mt-4 bg-primary text-white text-center py-3 rounded-md font-medium"
                 >
                     <span className="flex items-center gap-2">
@@ -82,7 +83,7 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
                             <Image src="/assets/icon/arrowRight.svg" width={20} height={20} alt="Get a Quote" />
                         </span>
                     </span>
-                </Link>
+                </button>
             </nav>
         </div>
     );
