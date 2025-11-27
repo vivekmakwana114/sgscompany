@@ -59,7 +59,7 @@ export default function Header() {
 
     return (
         <header className={`${headerClasses} w-full fixed top-0 left-0 z-50 transition-colors duration-300`}>
-            <div className="max-w-7xl mx-auto flex items-center justify-between px-5 sm:px-6 lg:px-8 h-14 md:h-[84px] lg:gap-10 xl:gap-16">
+            <div className="max-w-7xl mx-auto flex items-center justify-between px-5 sm:px-6 lg:px-8 h-14 md:h-16 lg:gap-10 xl:gap-16">
 
 
                 <Link href={routes?.home} className="flex-1 flex items-center">
@@ -77,7 +77,7 @@ export default function Header() {
                 </Link>
 
                 <nav className="hidden lg:flex font-heading flex-1 justify-center whitespace-nowrap">
-                    <div className="flex gap-6">
+                    <div className="flex gap-6 ">
                         {navBarItems?.map((item) => (
                             <div
                                 key={item.href}
@@ -86,12 +86,12 @@ export default function Header() {
                                 onMouseLeave={() => setOpenDropdown(null)}
                             >
                                 {item?.dropdown ? (
-                                    <button className={`flex items-center gap-1 font-semibold ${textColor}`}>
+                                    <button className={`flex items-center gap-1 font-light ${textColor}`}>
                                         {item?.label}
                                         <ChevronDown size={16} />
                                     </button>
                                 ) : (
-                                    <Link href={item?.href} className={`font-semibold ${textColor}`}>
+                                    <Link href={item?.href} className={`font-light ${textColor}`}>
                                         {item?.label}
                                     </Link>
                                 )}

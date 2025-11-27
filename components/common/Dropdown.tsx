@@ -20,7 +20,7 @@ export const Dropdown = ({ label }: { label: string }) => {
   // Industries dropdown
   if (label === "Industries We Serve") {
     return (
-      <div className="fixed bg-art-board top-18 rounded-b-lg shadow-lg px-[60px] py-10 z-50 w-max max-w-[95vw] min-w-[900px] mx-auto">
+      <div className="fixed bg-art-board top-16 rounded-b-lg shadow-lg px-[60px] py-10 z-50 w-max max-w-[95vw] min-w-[900px] mx-auto">
         <h4 className="text-sm text-secondary  gap-2">Industries We Serve</h4>
 
         <div className="grid grid-cols-3 gap-2">
@@ -51,7 +51,7 @@ export const Dropdown = ({ label }: { label: string }) => {
   // Products dropdown
   if (label === "Our Products") {
     return (
-      <div className="fixed left-0 top-18 right-0 w-full bg-art-board shadow-xl z-50 grid grid-cols-4 gap-5 p-5 rounded-b-lg items-stretch">
+      <div className="fixed left-0 top-16 right-0 w-full bg-art-board shadow-xl z-50 grid grid-cols-4 gap-5 p-5 rounded-b-lg items-stretch">
 
         {/* Categories Column */}
         <div className="flex flex-col pl-15">

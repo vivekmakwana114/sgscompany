@@ -7,7 +7,6 @@ export default {
     industriesUpdates: '/industries-updates',
     about: '/about',
     contact: '/contact',
-    getQuote : "get-quote",
     privacyPolicy: 'privacy-policy',
     termsAndConditions: '/terms-and-conditions',
     faq: '/faq',
