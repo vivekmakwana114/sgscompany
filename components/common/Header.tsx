@@ -13,7 +13,7 @@ import QuoteModal from "./QuoteModal";
 const navBarItems = [
     { label: "Industries We Serve", href: routes?.home, dropdown: true },
     { label: "Our Products", href: routes?.products, dropdown: true },
-    { label: "Industry Updates", href: routes?.industriesUpdates, dropdown: false },
+    { label: "Industry Updates", href: routes?.blog, dropdown: false },
     { label: "About SGS", href: routes?.about, dropdown: false },
     { label: "Contact Us", href: routes?.contact, dropdown: false },
 ];
@@ -77,11 +77,11 @@ export default function Header() {
                 </Link>
 
                 <nav className="hidden lg:flex font-heading flex-1 justify-center whitespace-nowrap">
-                    <div className="flex gap-6 ">
+                    <div className="flex gap-6">
                         {navBarItems?.map((item) => (
                             <div
                                 key={item.href}
-                                className="relative"
+                                className="relative py-5"
                                 onMouseEnter={() => setOpenDropdown(item?.label)}
                                 onMouseLeave={() => setOpenDropdown(null)}
                             >

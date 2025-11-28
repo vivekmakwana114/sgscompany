@@ -12,11 +12,11 @@ interface MobileMenuProps {
 }
 
 const navBarItems = [
-    { label: "Industries We Serve", href: routes.home, dropdown: true },
-    { label: "Our Products", href: routes.products, dropdown: true },
-    { label: "Industry Updates", href: routes.industriesUpdates, dropdown: false },
-    { label: "About SGS", href: routes.about, dropdown: false },
-    { label: "Contact Us", href: routes.contact, dropdown: false },
+    { label: "Industries We Serve", href: routes?.home, dropdown: true },
+    { label: "Our Products", href: routes?.products, dropdown: true },
+    { label: "Industry Updates", href: routes?.blog, dropdown: false },
+    { label: "About SGS", href: routes?.about, dropdown: false },
+    { label: "Contact Us", href: routes?.contact, dropdown: false },
 ];
 
 export default function MobileMenu({ onClose }: MobileMenuProps) {

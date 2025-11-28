@@ -80,7 +80,7 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
 
 
     return (
-        <section className="w-full max-w-7xl mx-auto bg-white rounded-xl overflow-hidden shadow-lg flex flex-col lg:flex-row ">
+        <section className="w-full h-screen max-w-7xl mx-auto bg-white rounded-xl overflow-hidden shadow-lg flex flex-col lg:flex-row ">
 
             {/* Left Section */}
             <div className="hidden lg:flex lg:w-1/2 bg-primary text-white p-10 flex-col relative overflow-hidden">
@@ -171,7 +171,7 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
                     ✕
                 </button>
 
-                <h2 className="font-heading text-xl text-white font-medium mb-4 whitespace-nowrap">Get a Quote for Your Chemical Requirements</h2>
+                <h2 className="font-heading text-xl text-white font-medium mb-4 whitespace-wrap md:whitespace-nowrap">Get a Quote for Your Chemical Requirements</h2>
                 <p className="text-sm font-desc text-white mb-6">
                     Tell us what you&apos;re looking for, and our team will get back to you
                     with the best solution — fast, reliable, and tailored to your needs.

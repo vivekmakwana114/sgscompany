@@ -3,11 +3,10 @@ export default {
     home: '/',
     products: '/products',
     industries: '/industries',
-    productsSlug: '/products/id',
-    industriesUpdates: '/industries-updates',
     about: '/about',
+    blog:"/blog",
     contact: '/contact',
     privacyPolicy: 'privacy-policy',
-    termsAndConditions: '/terms-and-conditions',
+    terms: '/terms-service',
     faq: '/faq',
 }
