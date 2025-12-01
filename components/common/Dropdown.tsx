@@ -21,7 +21,7 @@ export const Dropdown = ({ label }: { label: string }) => {
   if (label === "Industries We Serve") {
     return (
       <div className="fixed bg-art-board top-16 rounded-b-lg shadow-lg px-[60px] py-10 z-50 w-max max-w-[95vw] min-w-[900px] mx-auto">
-        <h4 className="text-sm text-secondary  gap-2">Industries We Serve</h4>
+        <h4 className="text-sm text-secondary gap-2">Industries We Serve</h4>
 
         <div className="grid grid-cols-3 gap-2">
           {industriesData?.map((item, i) => (

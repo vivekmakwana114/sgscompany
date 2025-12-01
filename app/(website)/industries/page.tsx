@@ -1,5 +1,6 @@
 "use client";
 import Banner from '@/components/common/Banner';
+import StatisticContainer from '@/components/common/StatisticContainer';
 
 const industriesPageBanner = [
   {
@@ -26,6 +27,7 @@ const IndustriesMainPage = () => {
       <div className="relative">
         <Banner slides={[...industriesPageBanner]} />;
         <div id='industry-section'>Second Section</div>
+        <StatisticContainer />
       </div>
     </>
   )

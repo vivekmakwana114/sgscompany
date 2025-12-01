@@ -6,21 +6,28 @@ import Image from "next/image";
 import StatisticContainer from "@/components/common/StatisticContainer";
 import AboutInfo from "@/components/common/AboutInfo";
 import IndustryWeServe from "@/components/others/IndustryWeServe";
+import OurProduct from "@/components/common/OurProduct";
+import Partnership from "@/components/common/Partnership";
+import WhyChooseUs from "@/components/common/WhyChooseUs";
+import Testimonials from "@/components/common/Testimonials";
+import ContactForm from "@/components/common/ContactForm";
+import InsightsUpdates from "@/components/common/InsightsUpdates";
+import CallToAction from "@/components/common/CallToAction";
+import Footer from "@/components/common/Footer";
 
 export default function Home() {
-
   const homePageBanner = [
     {
       image: "/assets/banner/homePageBanner.png",
       title: "Reliable Chemical Solutions for Every Industry",
-      subtitle: "SGS & Company is a trusted distributor of specialty and industrial chemicals, delivering quality, compliance, and on-time supply to businesses across India.",
+      subtitle:
+        "SGS & Company is a trusted distributor of specialty and industrial chemicals, delivering quality, compliance, and on-time supply to businesses across India.",
       buttonPrimary: "Get a Quote",
       buttonSecondary: "Explore Products",
       buttonSecondaryTarget: routes?.products,
       titleColor: "text-white",
       buttonPrimaryAction: "openQuote",
       buttonSecondaryAction: "link",
-
     },
     {
       image: "/assets/banner/wildNatureBanner.png",
@@ -31,17 +38,20 @@ export default function Home() {
       buttonPrimaryAction: "openQuote",
       buttonSecondaryAction: "link",
       buttonSecondaryTarget: routes?.products,
-
-    }
+    },
   ] as const;
 
   const aboutInfoData = {
     factoryImage: "/assets/images/factory.png",
     warehouseImage: "/assets/images/warehouse.png",
     sectionLabel: "Who We Are",
-    heading: <>Supplying Trust, Delivering <br /> Excellence</>,
+    heading: (
+      <>
+        Supplying Trust, Delivering <br /> Excellence
+      </>
+    ),
     description:
-      "SGS & Company is a trusted distributor of specialty chemicals and raw materials, serving industries across India with unmatched reliability and quality. With decades of expertise, we have built a reputation for being more than just a supplier — we are a partner in our clients’ growth. Our wide product portfolio, backed by strong global partnerships, ensures that businesses receive the right solutions, on time, every time.",
+      "SGS & Company is a trusted distributor of specialty chemicals and raw materials, serving industries across India with unmatched reliability and quality. With decades of expertise, we have built a reputation for being more than just a supplier — we are a partner in our clients' growth. Our wide product portfolio, backed by strong global partnerships, ensures that businesses receive the right solutions, on time, every time.",
     buttonText: "Explore more About Us →",
     buttonLink: routes?.about,
   };
@@ -51,15 +61,29 @@ export default function Home() {
       <div className="relative">
         <Banner slides={[...homePageBanner]} />;
         <AboutInfo data={aboutInfoData} />
-        <IndustryWeServe/>
-
         <StatisticContainer />
+        <IndustryWeServe />
+        <OurProduct />
+        <Partnership />
+        <WhyChooseUs />
+        <Testimonials />
+        <ContactForm />
+        <InsightsUpdates />
+        <CallToAction />
+        <Footer />
         {/* Whatsapp floating icon */}
         <Link
           href="https://wa.me/919999999999"
           target="_blank"
-          className="fixed z-50 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-[#4BAE4F] text-white shadow-lg hover:bg-[#4BAE4F]/50 rounded-lg transition bottom-4 right-6 md:bottom-28 md:right-6 sm:bottom-6 sm:right-6">
-          <Image src="/assets/icon/whatsapp.svg" alt="Whatsapp" className="w-4 h-4" width={40} height={40} />
+          className="fixed z-50 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-[#4BAE4F] text-white shadow-lg hover:bg-[#4BAE4F]/50 rounded-lg transition bottom-4 right-6 md:bottom-28 md:right-6 sm:bottom-6 sm:right-6"
+        >
+          <Image
+            src="/assets/icon/whatsapp.svg"
+            alt="Whatsapp"
+            className="w-4 h-4"
+            width={40}
+            height={40}
+          />
         </Link>
       </div>
     </>
