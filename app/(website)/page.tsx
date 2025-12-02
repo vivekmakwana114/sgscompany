@@ -12,7 +12,7 @@ import WhyChooseUs from "@/components/common/WhyChooseUs";
 import Testimonials from "@/components/common/Testimonials";
 import ContactForm from "@/components/common/ContactForm";
 import InsightsUpdates from "@/components/common/InsightsUpdates";
-import CallToAction from "@/components/common/CallToAction";
+import CallToAction from "@/components/others/CallToAction";
 import Footer from "@/components/common/Footer";
 
 export default function Home() {

@@ -52,8 +52,8 @@ export default function InsightsUpdates() {
   return (
     <section className="bg-art-board py-10 md:py-8 lg:py-8">
       <div className="px-4 md:px-10 py-10">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 md:mb-12">
-          <div className="mb-6 md:mb-0">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8 md:mb-12 gap-4">
+          <div className="mb-0">
             <p className="text-sm text-primary font-medium tracking-wide">
               <span className="flex items-end mt-2">
                 Insights & Updates
@@ -75,10 +75,10 @@ export default function InsightsUpdates() {
             </p>
           </div>
 
-          <div className="pt-3 md:pt-0">
+          <div className="pt-0">
             <Link
               href={routes?.blog}
-              className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-300 whitespace-nowrap self-start md:self-auto"
+              className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-300 whitespace-nowrap self-start lg:self-auto"
             >
               <span>View all Insights</span>
               <span className="flex">
@@ -98,7 +98,8 @@ export default function InsightsUpdates() {
           {blogPosts.map((post) => (
             <article
               key={post.id}
-              className="bg-art-board rounded-xl overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-border">
+              className="bg-art-board rounded-xl overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-border"
+            >
               <div className="flex flex-col sm:flex-row gap-4">
                 <div className="relative w-full sm:w-80 h-48 sm:h-auto shrink-0">
                   <Image
@@ -120,7 +121,6 @@ export default function InsightsUpdates() {
                     </h3>
                   </div>
 
-                  {/* Author and Date */}
                   <div className="flex items-center gap-4 text-sm text-gray-600">
                     <div className="flex items-center gap-2">
                       <svg
