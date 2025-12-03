@@ -55,7 +55,6 @@ export default function Footer() {
     <footer className="bg-black text-white">
       <div className="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-[60px] pt-[48px] pb-[32px]">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-10">
-          {/* Company Info - 3 cols */}
           <div className="lg:col-span-3">
             <Link href={routes.home} className="inline-block mb-4">
               <Image
@@ -71,7 +70,6 @@ export default function Footer() {
               decades of trusted expertise.
             </p>
 
-            {/* Social Media */}
             <div>
               <h3 className="text-base md:pt-13 pt-4 font-semibold mb-4 text-primary">
                 Follow Us
@@ -99,7 +97,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links - 2 cols */}
           <div className="lg:col-span-2">
             <h3 className="font-heading text-lg text-primary font-medium mb-4 md:mb-6">
               Quick Links
@@ -118,7 +115,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Our Products - 4 cols (2 columns internal) */}
           <div className="lg:col-span-4">
             <h3 className="font-heading text-lg text-primary font-medium mb-4 md:mb-6">
               Our Products
@@ -144,14 +140,11 @@ export default function Footer() {
               </div>
             </div>
           </div>
-
-          {/* Stay in Touch - 3 cols */}
           <div className="lg:col-span-3">
             <h3 className="font-heading text-lg text-primary font-medium mb-4 md:mb-6">
               Stay in Touch
             </h3>
             <ul className="space-y-4">
-              {/* Phone 1 */}
               <li className="flex items-center gap-3">
                 <div className="w-5 h-5 flex items-center justify-center shrink-0">
                   <Image
@@ -164,12 +157,11 @@ export default function Footer() {
                 </div>
                 <a
                   href="tel:+9108079459575"
-                  className="text-sm text-gray-300 hover:text-primary transition-colors"
+                  className="text-sm text-secondary hover:text-primary transition-colors"
                 >
                   +91-08079459575
                 </a>
               </li>
-              {/* Phone 2 */}
               <li className="flex items-center gap-3">
                 <div className="w-5 h-5 flex items-center justify-center shrink-0">
                   <Image
@@ -187,7 +179,6 @@ export default function Footer() {
                   +91-9727710583
                 </a>
               </li>
-              {/* Email */}
               <li className="flex items-center gap-3">
                 <div className="w-5 h-5 flex items-center justify-center shrink-0">
                   <Image
@@ -205,7 +196,6 @@ export default function Footer() {
                   sales@sgscompany.in
                 </a>
               </li>
-              {/* Contact Person */}
               <li className="flex items-center gap-3">
                 <div className="w-5 h-5 flex items-center justify-center shrink-0">
                   <Image
@@ -218,7 +208,6 @@ export default function Footer() {
                 </div>
                 <span className="text-sm text-gray-300">Mr. Sanjay Rupala</span>
               </li>
-              {/* Address */}
               <li className="flex items-start gap-3">
                 <div className="w-5 h-5 flex items-center justify-center shrink-0 mt-1">
                   <Image
@@ -240,10 +229,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="border-t border-gray-800 mt-10 pt-8">
-          <div className="flex flex-col xl:flex-row justify-between items-center gap-4">
-            {/* Left Side: Copyright + Design Credit */}
+          <div className="flex flex-col xl:flex-row justify-between lg:items-center items-start gap-4">
             <div className="flex flex-col lg:flex-row items-start lg:items-center gap-1 lg:gap-4 text-left">
               <p className="text-[10px] md:text-sm text-white">
                 <span className="text-primary">©</span>{" "}
@@ -266,7 +253,6 @@ export default function Footer() {
               </p>
             </div>
 
-            {/* Right Side: Links */}
             <div className="flex flex-wrap items-center gap-2 md:gap-4 text-[10px] md:text-sm text-white">
               <Link
                 href={routes.terms}

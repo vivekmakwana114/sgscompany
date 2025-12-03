@@ -17,9 +17,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
   bgColor = "bg-art-board",
 }) => {
   return (
-    <div
-      className={`${bgColor} rounded-lg p-6  transition-shadow`}
-    >
+    <div className={`${bgColor} rounded-lg p-6  transition-shadow`}>
       <div className="mb-4">
         <div className="w-12 h-12 flex items-center justify-center">
           <Image src={icon} alt={title} width={40} height={40} />
@@ -46,14 +44,14 @@ export default function WhyChooseUs() {
         "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam",
     },
     {
-      icon: "/assets/icon/quality-assurance.svg",
-      title: "Quality Assurance",
+      icon: "/assets/icon/on-time-delivery.svg",
+      title: "On-Time Delivery",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam",
     },
     {
-      icon: "/assets/icon/on-time-delivery.svg",
-      title: "On-Time Delivery",
+      icon: "/assets/icon/quality-assurance.svg",
+      title: "Quality Assurance",
       description:
         "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam",
     },
@@ -119,7 +117,9 @@ export default function WhyChooseUs() {
                 eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
                 enim ad minim veniam. Lorem ipsum dolor sit amet, consectetur
                 adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                dolore magna aliqua.<br/><br/>
+                dolore magna aliqua.
+                <br />
+                <br />
                 Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
                 eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
                 enim ad minim veniam. Lorem ipsum dolor sit amet, consectetur

@@ -195,8 +195,8 @@ export default function ContactForm() {
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleChange}
-                  className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 ${
-                    errors.fullName ? "border-red-500" : "border-gray-300"
+                  className={`w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 ${
+                    errors.fullName ? "border-red-500" : "border-border"
                   }`}
                   placeholder=""
                 />
@@ -209,7 +209,7 @@ export default function ContactForm() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-sm font-medium text-secondary hover:text-black mb-2"
+                    className="block text-sm font-medium  text-secondary hover:text-black mb-2"
                   >
                     Email*
                   </label>
@@ -219,8 +219,8 @@ export default function ContactForm() {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 ${
-                      errors.email ? "border-red-500" : "border-gray-300"
+                    className={`w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 ${
+                      errors.email ? "border-red-500" : "border-border"
                     }`}
                     placeholder="example@email.com"
                   />
@@ -242,8 +242,8 @@ export default function ContactForm() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 ${
-                      errors.phone ? "border-red-500" : "border-gray-300"
+                    className={`w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 ${
+                      errors.phone ? "border-red-500" : "border-border"
                     }`}
                     placeholder="+91 XXX XXX XXXX"
                   />
@@ -296,8 +296,8 @@ export default function ContactForm() {
                   value={formData.message}
                   onChange={handleChange}
                   rows={4}
-                  className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none ${
-                    errors.message ? "border-red-500" : "border-gray-300"
+                  className={`w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none ${
+                    errors.message ? "border-red-500" : "border-border"
                   }`}
                   placeholder="Enter Your Message / Requirement"
                 />

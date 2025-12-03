@@ -67,6 +67,16 @@ body {
   font-family: var(--font-inter), sans-serif;
 }
 
+/* Hide scrollbar but keep scrolling functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 
 /* Use above in JSX::after
 

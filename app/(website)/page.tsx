@@ -15,6 +15,8 @@ import InsightsUpdates from "@/components/common/InsightsUpdates";
 import CallToAction from "@/components/others/CallToAction";
 import Footer from "@/components/common/Footer";
 
+
+
 export default function Home() {
   const homePageBanner = [
     {
@@ -63,14 +65,13 @@ export default function Home() {
         <AboutInfo data={aboutInfoData} />
         <StatisticContainer />
         <IndustryWeServe />
-        <OurProduct />
+        <OurProduct title="Specialty Chemicals for Every Need" subtitle="From raw materials to advanced formulations, our product range delivers performance, quality, and reliability for all industries." />
         <Partnership />
         <WhyChooseUs />
         <Testimonials />
         <ContactForm />
         <InsightsUpdates />
         <CallToAction />
-        <Footer />
         {/* Whatsapp floating icon */}
         <Link
           href="https://wa.me/919999999999"

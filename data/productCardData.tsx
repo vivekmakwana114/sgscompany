@@ -8,6 +8,7 @@ export const productsList = [
       "Diethylene Glycol | Mono Ethylene Glycol | Tri Ethylene Glycol",
     ],
     origin: "Ril Industries",
+    category: "Polymers",
   },
   {
     id: 2,
@@ -16,6 +17,7 @@ export const productsList = [
     image: "/assets/icon/product1.svg",
     description: ["Exact pH value | Accurate composition | Non-toxic and safe"],
     origin: "Import from Russia & China",
+    category: "Biomaterials",
   },
   {
     id: 3,
@@ -24,6 +26,7 @@ export const productsList = [
     image: "/assets/icon/product1.svg",
     description: ["Non-inflammable | Accurate composition | Safely packed"],
     origin: "Import from Russia",
+    category: "Ceramics",
   },
   {
     id: 4,
@@ -32,6 +35,7 @@ export const productsList = [
     image: "/assets/icon/product1.svg",
     description: ["Non-inflammable | Accurate composition | Safely packed"],
     origin: "Import from Russia",
+    category: "Metals",
   },
   {
     id: 5,
@@ -40,6 +44,7 @@ export const productsList = [
     image: "/assets/icon/product1.svg",
     description: ["Non-inflammable | Accurate composition | Safely packed"],
     origin: "Import from Russia",
+    category: "Alloys",
   },
   {
     id: 6,
@@ -48,6 +53,7 @@ export const productsList = [
     image: "/assets/icon/product1.svg",
     description: ["Non-inflammable | Accurate composition | Safely packed"],
     origin: "Import from Russia",
+    category: "Semiconductors",
   },
   {
     id: 7,
@@ -56,6 +62,7 @@ export const productsList = [
     image: "/assets/icon/product1.svg",
     description: ["Non-inflammable | Accurate composition | Safely packed"],
     origin: "Import from Russia",
+    category: "Nanomaterials",
   },
   {
     id: 8,
@@ -64,6 +71,7 @@ export const productsList = [
     image: "/assets/icon/product1.svg",
     description: ["Non-inflammable | Accurate composition | Safely packed"],
     origin: "Import from Russia",
+    category: "Polymers",
   },
   {
     id: 9,
@@ -72,6 +80,7 @@ export const productsList = [
     image: "/assets/icon/product1.svg",
     description: ["Non-inflammable | Accurate composition | Safely packed"],
     origin: "Import from Russia",
+    category: "Biomaterials",
   },
   {
     id: 10,
@@ -80,6 +89,7 @@ export const productsList = [
     image: "/assets/icon/product1.svg",
     description: ["Non-inflammable | Accurate composition | Safely packed"],
     origin: "Import from Russia",
+    category: "Ceramics",
   },
   {
     id: 11,
@@ -88,6 +98,7 @@ export const productsList = [
     image: "/assets/icon/product1.svg",
     description: ["Non-inflammable | Accurate composition | Safely packed"],
     origin: "Import from Russia",
+    category: "Metals",
   },
   {
     id: 12,
@@ -96,5 +107,6 @@ export const productsList = [
     image: "/assets/icon/product1.svg",
     description: ["Non-inflammable | Accurate composition | Safely packed"],
     origin: "Import from Russia",
+    category: "Alloys",
   },
 ];
