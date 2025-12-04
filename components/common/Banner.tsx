@@ -63,7 +63,7 @@ export default function Banner({ slides }: { slides: Slide[] }) {
         className="object-cover"
       />
 
-      <div className="relative inset-0 flex items-center pt-[140px]">
+      <div className="relative inset-0 flex items-center pt-[120px]">
         <div className="max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-8">
           <div className="max-w-4xl">
             <h1

@@ -1,6 +1,10 @@
 "use client";
 import AboutInfo from '@/components/common/AboutInfo';
 import Banner from '@/components/common/Banner';
+import ContactForm from '@/components/common/ContactForm';
+import Partnership from '@/components/common/Partnership';
+import StatisticContainer from '@/components/common/StatisticContainer';
+import WhyChooseUs from '@/components/common/WhyChooseUs';
 
 const aboutPageBanner = [
   {
@@ -38,8 +42,15 @@ const AboutUsPage = () => {
     <>
       <div className="relative">
         <Banner slides={[...aboutPageBanner]} />;
-
         <div id='about-section'><AboutInfo data={companyOverviewData} /></div>
+        <StatisticContainer/>
+
+
+        <Partnership/>
+        <WhyChooseUs/>
+
+        
+        <ContactForm/>
       </div>
     </>
   )

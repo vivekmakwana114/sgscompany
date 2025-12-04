@@ -4,7 +4,7 @@ import React from "react";
 
 const Partnership = () => {
   return (
-    <section className="py-16 bg-art-board">
+    <section className="py-12 bg-art-board">
       <div className="container mx-auto px-4 text-center">
         <div className="mb-12">
           <h3 className="text-primary font-medium text-sm uppercase tracking-wider mb-3">
