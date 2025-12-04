@@ -51,7 +51,7 @@ export const products = [
     icon: "/assets/icon/products.svg", 
     label: "Urea", 
     category: "Plastics",
-    slug: "urea-plastics",
+    slug: "urea",
   },
   {
     icon: "/assets/icon/products.svg",

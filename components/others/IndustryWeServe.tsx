@@ -97,7 +97,7 @@ export default function IndustryWeServe() {
           alt="Industry Background"
           width={2000}
           height={2000}
-          className="w-full h-[450px] lg:h-[650px] object-cover"
+          className="w-full h-[450px] lg:h-[850px] object-cover"
         />
 
         <div

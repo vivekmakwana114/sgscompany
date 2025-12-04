@@ -192,13 +192,14 @@ export default function ContactForm() {
                 <input
                   type="text"
                   id="fullName"
+                  required
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleChange}
-                  className={`w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 ${
+                  className={`text-secondary w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary ${
                     errors.fullName ? "border-red-500" : "border-border"
                   }`}
-                  placeholder=""
+                  placeholder="Enter your full name"
                 />
                 {errors.fullName && (
                   <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>
@@ -209,17 +210,18 @@ export default function ContactForm() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-sm font-medium  text-secondary hover:text-black mb-2"
+                    className="block text-sm font-medium  text-secondary  mb-2"
                   >
                     Email*
                   </label>
                   <input
                     type="email"
+                    required
                     id="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 ${
+                    className={`text-secondary w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary ${
                       errors.email ? "border-red-500" : "border-border"
                     }`}
                     placeholder="example@email.com"
@@ -238,11 +240,12 @@ export default function ContactForm() {
                   </label>
                   <input
                     type="tel"
+                    required
                     id="phone"
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 ${
+                    className={`text-secondary w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary ${
                       errors.phone ? "border-red-500" : "border-border"
                     }`}
                     placeholder="+91 XXX XXX XXXX"
@@ -265,7 +268,7 @@ export default function ContactForm() {
                   name="industry"
                   value={formData.industry}
                   onChange={handleChange}
-                  className={`text-black w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white ${
+                  className={`text-secondary w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white ${
                     errors.industry ? "border-red-500" : "border-gray-300"
                   }`}
                 >
@@ -292,11 +295,12 @@ export default function ContactForm() {
                 </label>
                 <textarea
                   id="message"
+                  required
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   rows={4}
-                  className={`w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none ${
+                  className={`text-secondary w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none ${
                     errors.message ? "border-red-500" : "border-border"
                   }`}
                   placeholder="Enter Your Message / Requirement"
