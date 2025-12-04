@@ -53,7 +53,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-black text-white">
-      <div className="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-[60px] pt-[48px] pb-[32px]">
+      <div className="px-4 md:px-8 lg:px-12 pt-[48px] pb-[32px]">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-10">
           <div className="lg:col-span-3">
             <Link href={routes.home} className="inline-block mb-4">
@@ -157,7 +157,7 @@ export default function Footer() {
                 </div>
                 <a
                   href="tel:+9108079459575"
-                  className="text-sm text-secondary hover:text-primary transition-colors"
+                  className="text-sm text-white hover:text-primary transition-colors"
                 >
                   +91-08079459575
                 </a>
@@ -174,7 +174,7 @@ export default function Footer() {
                 </div>
                 <a
                   href="tel:+919727710583"
-                  className="text-sm text-gray-300 hover:text-primary transition-colors"
+                  className="text-sm text-white hover:text-primary transition-colors"
                 >
                   +91-9727710583
                 </a>
@@ -191,7 +191,7 @@ export default function Footer() {
                 </div>
                 <a
                   href="mailto:sales@sgscompany.in"
-                  className="text-sm text-gray-300 hover:text-primary transition-colors"
+                  className="text-sm text-white hover:text-primary transition-colors"
                 >
                   sales@sgscompany.in
                 </a>
@@ -206,7 +206,7 @@ export default function Footer() {
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <span className="text-sm text-gray-300">Mr. Sanjay Rupala</span>
+                <span className="text-sm text-white">Mr. Sanjay Rupala</span>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-5 h-5 flex items-center justify-center shrink-0 mt-1">
@@ -218,7 +218,7 @@ export default function Footer() {
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <p className="text-sm text-gray-300 leading-relaxed truncate">
+                <p className="text-sm text-white leading-relaxed truncate">
                   A2/57, Shreeji Vila Duplex 1,
                   <br />
                   Near Vaikunth 2, New VIP Road, Sayajigunj, Vadodara - 390018,
