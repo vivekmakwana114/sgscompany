@@ -64,7 +64,7 @@ export default function Banner({ slides }: { slides: Slide[] }) {
       />
 
       <div className="relative inset-0 flex items-center pt-[120px]">
-        <div className="max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="max-w-7xl w-full px-6 md:px-12 lg:px-15">
           <div className="max-w-4xl">
             <h1
               className={`font-heading font-medium text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-3 sm:mb-4 ${
@@ -121,7 +121,7 @@ export default function Banner({ slides }: { slides: Slide[] }) {
                 >
                   <span className="flex items-center gap-2 justify-center">
                     {slide.buttonSecondary}
-                    {routes?.products &&(
+                    {routes?.products && (
                       <span className="">
                         <Image
                           src="/assets/icon/explore_products.svg"

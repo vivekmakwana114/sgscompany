@@ -5,6 +5,9 @@ import ContactForm from '@/components/common/ContactForm';
 import Partnership from '@/components/common/Partnership';
 import StatisticContainer from '@/components/common/StatisticContainer';
 import WhyChooseUs from '@/components/common/WhyChooseUs';
+import CompanyValues from '@/components/others/CompanyValues';
+import FounderMessage from '@/components/others/FounderMessage';
+import Sustainability from '@/components/others/Sustainability';
 
 const aboutPageBanner = [
   {
@@ -44,12 +47,11 @@ const AboutUsPage = () => {
         <Banner slides={[...aboutPageBanner]} />;
         <div id='about-section'><AboutInfo data={companyOverviewData} /></div>
         <StatisticContainer/>
-
-
+        <CompanyValues/>
         <Partnership/>
         <WhyChooseUs/>
-
-        
+        <FounderMessage/>
+        <Sustainability/> 
         <ContactForm/>
       </div>
     </>

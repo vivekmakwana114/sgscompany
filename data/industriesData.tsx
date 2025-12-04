@@ -62,6 +62,7 @@ export const industriesData: IndustryData[] = [
   {
     slug: "cosmetics-personal-care",
     banner: {
+      image: "/assets/banner/pharma_banner.png",
       title: "Cosmetics Industry",
       subtitle:
         "Quality ingredients for safe, effective, and innovative beauty products.",
@@ -93,8 +94,41 @@ export const industriesData: IndustryData[] = [
     },
   },
   {
+    slug: "detergents-cleaning",
+    banner: {
+      image: "/assets/banner/pharma_banner.png",
+      title: "Detergents & Cleaning Industry",
+      subtitle: "Safe, compliant ingredients for quality food production.",
+    },
+    content: {
+      aboutTitle: "About the Detergents & Cleaning Industry",
+      aboutDescription: [
+        "The food and beverage industry requires ingredients that meet the highest safety and quality standards. Chemical additives play crucial roles in preservation, flavor enhancement, and product consistency.",
+      ],
+      solutionsTitle: "Our Solutions for the Food & Beverage Sector",
+      solutions: [
+        {
+          title: "Food-Grade Additives",
+          description:
+            "Safe and compliant additives for various food applications.",
+        },
+        {
+          title: "Preservatives",
+          description:
+            "Extending shelf life while maintaining product quality and safety.",
+        },
+        {
+          title: "Processing Aids",
+          description:
+            "Supporting efficient manufacturing processes in food production.",
+        },
+      ],
+    },
+  },
+  {
     slug: "food-beverages",
     banner: {
+      image: "/assets/banner/pharma_banner.png",
       title: "Food & Beverages Industry",
       subtitle: "Safe, compliant ingredients for quality food production.",
     },
