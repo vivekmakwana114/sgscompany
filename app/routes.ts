@@ -2,12 +2,11 @@
 export default {
     home: '/',
     products: '/products',
-    productsSlug: '/products/id',
-    industriesUpdates: '/industries-updates',
+    industries: '/industries',
     about: '/about',
+    blog:"/blog",
     contact: '/contact',
-    getQuote : "get-quote",
     privacyPolicy: 'privacy-policy',
-    termsAndConditions: '/terms-and-conditions',
+    terms: '/terms-service',
     faq: '/faq',
 }

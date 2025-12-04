@@ -1,32 +1,87 @@
+import routes from "@/app/routes";
+
 export const industriesData = [
-  { icon: "/assets/icon/industry1.svg", label: "Food &" },
-  { icon: "/assets/icon/industry2.svg", label: "Education" },
-  { icon: "/assets/icon/industry3.svg", label: "Healthcare" },
-  { icon: "/assets/icon/industry4.svg", label: "Manufacturing" },
-  { icon: "/assets/icon/industry5.svg", label: "IT & Software" },
-  { icon: "/assets/icon/industry6.svg", label: "Retail" },
+  { icon: "/assets/icon/food.svg", label: "Food & Beverages", slug: "food-beverages" },
+  { icon: "/assets/icon/pharma.svg", label: "Pharmaceuticals", slug: "pharmaceuticals" },
+  { icon: "/assets/icon/detergents.svg", label: "Detergents & Cleaning", slug: "detergents-cleaning" },
+  { icon: "/assets/icon/cosmetics.svg", label: "Cosmetics & Personal Care", slug: "cosmetics-personal-care" },
 ];
 
 export const productCategories = [
-  "Machines",
-  "Softwares",
-  "Equipment",
-  "Tools",
+  "Polymers",
+  "Metals",
+  "Plastics",
+  "Wood",
+  "Glass",
+  "Composites",
 ];
 
-export const productListColumn1 = [
-  { icon: "/assets/icon/p1.svg", label: "Barcode Scanner" },
-  { icon: "/assets/icon/p2.svg", label: "RFID Reader" },
-];
-
-export const productListColumn2 = [
-  { icon: "/assets/icon/p3.svg", label: "POS Machine" },
-  { icon: "/assets/icon/p4.svg", label: "Thermal Printer" },
+export const products = [
+  {
+    icon: "/assets/icon/products.svg",
+    label: "Diethylene glycol",
+    category: "Polymers",
+    slug: "diethylene-glycol",
+  },
+  {
+    icon: "/assets/icon/products.svg",
+    label: "Polyquaternium-7",
+    category: "Polymers",
+    slug: "polyquaternium-7",
+  },
+  {
+    icon: "/assets/icon/products.svg",
+    label: "Propylene glycol",
+    category: "Polymers",
+    slug: "propylene-glycol",
+  },
+  { 
+    icon: "/assets/icon/products.svg", 
+    label: "Glycerol", 
+    category: "Metals",
+    slug: "glycerol",
+  },
+  {
+    icon: "/assets/icon/products.svg",
+    label: "Butylene Glycol",
+    category: "Metals",
+    slug: "butylene-glycol",
+  },
+  { 
+    icon: "/assets/icon/products.svg", 
+    label: "Urea", 
+    category: "Plastics",
+    slug: "urea-plastics",
+  },
+  {
+    icon: "/assets/icon/products.svg",
+    label: "Ethylene glycol",
+    category: "Plastics",
+    slug: "ethylene-glycol",
+  },
+  {
+    icon: "/assets/icon/products.svg",
+    label: "Sodium Hyaluronate",
+    category: "Wood",
+    slug: "sodium-hyaluronate",
+  },
+  { 
+    icon: "/assets/icon/products.svg", 
+    label: "Sorbitol", 
+    category: "Glass",
+    slug: "sorbitol",
+  },
+  { 
+    icon: "/assets/icon/products.svg", 
+    label: "Sodium Try Poly Phosphate", 
+    category: "Composites",
+    slug: "sodium-try-poly-phosphate",
+  },
 ];
 
 export const productAd = {
-  image: "/assets/img/promo.jpg",
+  image: "/assets/icon/adImage.png",
   title: "Discover Our Top Solutions",
-  description: "Explore advanced tools designed for modern industries.",
-  link: "/products",
+  description: "Explore advanced chemicals designed for modern industries.",
+  link: routes?.products,
 };

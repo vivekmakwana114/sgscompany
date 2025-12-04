@@ -10,7 +10,7 @@
 
 @theme {
   /* orange */
-  --color-primary: #ff5a1f;
+  --color-primary: #FF6634;
   /* grey */
   --color-secondary: #666666;
   /* black */
@@ -66,3 +66,43 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter), sans-serif;
 }
+
+/* Hide scrollbar but keep scrolling functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* Use above in JSX::after
+
+// colors
+<button className="bg-primary text-white">Buy Now</button>
+<div className="border border-border">...</div>
+
+// fonts
+<h2 className="font-heading">Heading Style</h2>
+<p className="font-body">Body Style</p>
+<p className="font-testimonial italic">Some testimonial</p>
+
+export default function Home() {
+  return (
+    <div>
+      <h1 className="h1">This is a Heading</h1>
+
+      <p className="desc">
+        This is the description text styled using Tailwind + custom properties.
+      </p>
+
+      <blockquote className="testimonial">
+        “This is a testimonial text styled with your Google Sans Flex font!”
+      </blockquote>
+    </div>
+  );
+}
+
+*/
