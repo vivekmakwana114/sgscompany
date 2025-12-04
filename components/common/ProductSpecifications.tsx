@@ -56,7 +56,7 @@ const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({
       case "specs":
         return (
           <div>
-            <h2 className="text-2xl font-bold mb-6 text-black">
+            <h2 className="text-xl font-bold mb-4 text-black">
               Product Specifications
             </h2>
             {/* Desktop Table View */}
@@ -126,13 +126,13 @@ const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({
       case "packaging":
         return (
           <div>
-            <h2 className="text-2xl font-bold mb-6 text-black">
+            <h2 className="text-xl font-bold mb-4 text-black">
               Available Packaging
             </h2>
             <ul className="space-y-3">
               {product.availablePackaging.map((item, index) => (
                 <li key={index} className="flex items-start">
-                  <span className="text-[#FF6B35] mr-2 mt-1.5">♦</span>
+                  <span className="text-[#FF6B35] mr-2">♦</span>
                   <span className="text-secondary">{item}</span>
                 </li>
               ))}
@@ -142,8 +142,8 @@ const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({
       case "applications":
         return (
           <div>
-            <h2 className="text-2xl font-bold mb-6 text-black">Applications</h2>
-            <div className="space-y-8">
+            <h2 className="text-xl font-bold mb-4 text-black">Applications</h2>
+            <div className="space-y-6">
               {product.applications.map((app, index) => (
                 <div key={index}>
                   <h3 className="text-lg font-bold text-black mb-3">
@@ -152,7 +152,7 @@ const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({
                   <ul className="space-y-3">
                     {app.items.map((item, idx) => (
                       <li key={idx} className="flex items-start">
-                        <span className="text-[#FF6B35] mr-2 mt-1.5">♦</span>
+                        <span className="text-[#FF6B35] mr-2">♦</span>
                         <div>
                           <span className="font-bold text-black">
                             {item.title}
@@ -173,14 +173,14 @@ const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({
       case "safety":
         return (
           <div>
-            <h2 className="text-2xl font-bold mb-6 text-black">
+            <h2 className="text-xl font-bold mb-4 text-black">
               Safety & Handling
             </h2>
             <ul className="space-y-3">
               {product.safetyHandling.map((item, index) => (
                 <li key={index} className="flex items-start">
-                  <span className="text-[#FF6B35] mr-2 mt-1.5">♦</span>
-                  <span className="text-secondary font-medium">{item}</span>
+                  <span className="text-[#FF6B35] mr-2">♦</span>
+                  <span className="text-black font-semibold">{item}</span>
                 </li>
               ))}
             </ul>
@@ -192,12 +192,11 @@ const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({
   };
 
   return (
-    <div className="w-full bg-white py-10 md:py-16">
-      <div className="max-w-[1440px] mx-auto px-4 md:px-10 ">
-        <div className="flex flex-col md:flex-row gap-8 lg:gap-16 items-start">
-          {/* Mobile Horizontal Navigation */}
+    <div className="w-full bg-white md:py-16">
+      <div className="mx-auto px-4 md:px-10 ">
+        <div className="flex flex-col md:flex-row gap-6 lg:gap-16 items-start">
           <div className="md:hidden w-full overflow-x-auto pb-4 mb-6 sticky top-[70px] bg-white z-10 hide-scrollbar">
-            <div className="flex space-x-6  min-w-max px-2">
+            <div className="flex space-x-6  min-w-max">
               {sections.map((section) => (
                 <button
                   key={section.id}
@@ -236,7 +235,7 @@ const ProductSpecifications: React.FC<ProductSpecificationsProps> = ({
           </div>
 
           {/* Content Area (Stacked for both mobile and desktop) */}
-          <div className="w-full md:w-3/4 space-y-16">
+          <div className="w-full md:w-3/4 space-y-4">
             {sections.map((section) => (
               <div key={section.id} id={section.id} className="scroll-mt-32">
                 {renderContent(section.id)}
