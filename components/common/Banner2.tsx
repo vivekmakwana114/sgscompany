@@ -45,17 +45,22 @@ export default function Banner2({
           <nav className="flex items-center gap-1 text-[12px] md:text-sm whitespace-nowrap">
             {breadcrumbs.map((breadcrumb, index) => {
               const isLast = index === breadcrumbs.length - 1;
+              // Determine if it's an industries slug page based on the last breadcrumb's href
+              const isIndustriesSlugPage =
+                isLast && breadcrumb.href.includes("/industries/");
+
+              const textColorClass =
+                isLast && !isIndustriesSlugPage
+                  ? "text-black"
+                  : image
+                  ? "text-white"
+                  : "text-secondary";
+
               return (
                 <span key={index} className="flex items-center gap-1">
                   <Link
                     href={breadcrumb.href}
-                    className={`hover:underline ${
-                      isLast
-                        ? "text-black"
-                        : image
-                        ? "text-white"
-                        : "text-secondary"
-                    }`}
+                    className={`hover:underline ${textColorClass}`}
                   >
                     {breadcrumb.label}
                   </Link>
