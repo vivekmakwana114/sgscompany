@@ -27,7 +27,7 @@ export default function Banner2({
       className={`relative w-full ${
         rightImage
           ? "h-auto min-h-[600px] md:h-[520px]"
-          : "h-[350px] md:h-[520px]"
+          : "h-[450px] md:h-[520px]"
       } overflow-hidden ${!image ? "bg-dark-sec" : ""}`}
     >
       {image && (
@@ -42,24 +42,31 @@ export default function Banner2({
 
       <div className="relative h-full flex flex-col justify-between pt-[78px] md:pt-[86px] pb-6 md:pb-8">
         <div className="px-4 md:px-10">
-          <nav className="flex items-center gap-1 text-[10px] md:text-sm whitespace-nowrap">
-            {breadcrumbs.map((breadcrumb, index) => (
-              <span key={index} className="flex items-center gap-1">
-                <Link
-                  href={breadcrumb.href}
-                  className={`hover:underline ${
-                    image ? "text-white" : "text-secondary"
-                  }`}
-                >
-                  {breadcrumb.label}
-                </Link>
-                {index < breadcrumbs.length - 1 && (
-                  <span className={image ? "text-white" : "text-secondary"}>
-                    /
-                  </span>
-                )}
-              </span>
-            ))}
+          <nav className="flex items-center gap-1 text-[12px] md:text-sm whitespace-nowrap">
+            {breadcrumbs.map((breadcrumb, index) => {
+              const isLast = index === breadcrumbs.length - 1;
+              return (
+                <span key={index} className="flex items-center gap-1">
+                  <Link
+                    href={breadcrumb.href}
+                    className={`hover:underline ${
+                      isLast
+                        ? "text-black"
+                        : image
+                        ? "text-white"
+                        : "text-secondary"
+                    }`}
+                  >
+                    {breadcrumb.label}
+                  </Link>
+                  {!isLast && (
+                    <span className={image ? "text-white" : "text-secondary"}>
+                      /
+                    </span>
+                  )}
+                </span>
+              );
+            })}
           </nav>
         </div>
 
