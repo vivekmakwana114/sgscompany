@@ -240,15 +240,15 @@ export default function Footer() {
                 </span>
               </p>
               <span className="hidden lg:inline text-secondary">|</span>
-              <p className="text-[10px] md:text-xs pt-1 text-secondary font-medium">
-                Design and Develop by{" "}
+              <p className="text-[10px] md:text-sm text-secondary font-medium">
+                <span className="text-[10px] md:text-sm">Design and Develop by{" "}</span>
                 <a
                   href="https://invennico.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:text-primary/80 font-medium transition-colors"
                 >
-                  INVENNICO TECHNOLOGIES PVT LTD
+                  <span className="text-[9px] md:text-sm">INVENNICO TECHNOLOGIES PVT LTD</span>
                 </a>
               </p>
             </div>
@@ -258,14 +258,14 @@ export default function Footer() {
                 href={routes.terms}
                 className="text-secondary font-medium hover:text-white/50 transition-colors"
               >
-                Terms of Service
+                <span className="text-[10px] md:text-sm">Terms of Service</span>
               </Link>
               <span className="text-secondary">|</span>
               <Link
                 href={routes.privacyPolicy}
                 className="text-secondary font-medium hover:text-white/50 transition-colors"
               >
-                Privacy Policy
+                <span className="text-[10px] md:text-sm">Privacy Policy</span>
               </Link>
             </div>
           </div>

@@ -4,11 +4,16 @@ import { getProductBySlug } from "@/data/productsData";
 import ProductBanner from "@/components/common/ProductBanner";
 import ProductSpecifications from "@/components/common/ProductSpecifications";
 import FAQ from "@/components/common/FAQ";
+import PageNotFound from "@/components/static/PageNotFound";
 
 export default function ProductDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
   const product = getProductBySlug(slug);
+
+   if (!product) {
+    return <PageNotFound />;
+  }
 
   if (!product) {
     return (
