@@ -61,7 +61,7 @@ export default function AboutIndustry({ content }: AboutIndustryProps) {
                   </h3>
                   <div className="flex items-start gap-2">
                     <Image
-                      src="/assets/icon/bulllet_point.svg"
+                      src="/assets/icon/bullet_point.svg"
                       alt="bullets"
                       width={11}
                       height={11}
