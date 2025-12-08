@@ -4,87 +4,86 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import routes from "@/app/routes";
-import { Dropdown } from "./Dropdown";
-import { ChevronDown } from "lucide-react";
+import { MobileDropdown } from "./MobileDropdown";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 interface MobileMenuProps {
-    onClose: () => void;
+  onClose: () => void;
 }
 
 const navBarItems = [
-    { label: "Industries We Serve", href: routes?.home, dropdown: true },
-    { label: "Our Products", href: routes?.products, dropdown: true },
-    { label: "Industry Updates", href: routes?.blog, dropdown: false },
-    { label: "About SGS", href: routes?.about, dropdown: false },
-    { label: "Contact Us", href: routes?.contact, dropdown: false },
+  { label: "Industries We Serve", href: routes?.home, dropdown: true },
+  { label: "Our Products", href: routes?.products, dropdown: true },
+  { label: "Industry Updates", href: routes?.blog, dropdown: false },
+  { label: "FAQ's", href: routes?.faq, dropdown: false },
+  { label: "About SGS", href: routes?.about, dropdown: false },
+  { label: "Contact Us", href: routes?.contact, dropdown: false },
 ];
 
 export default function MobileMenu({ onClose }: MobileMenuProps) {
-    const [openSection, setOpenSection] = useState<string | null>(null);
+  const [openSection, setOpenSection] = useState<string | null>(null);
 
-    const toggle = (label: string) => {
-        setOpenSection(prev => (prev === label ? null : label));
-    };
+  const toggle = (label: string) => {
+    setOpenSection((prev) => (prev === label ? null : label));
+  };
 
-    return (
-        <div className="w-full bg-white border-t shadow-md md:hidden">
-
-            <nav className="flex flex-col px-5 py-4">
-
-                {navBarItems.map((item) => (
-                    <div key={item.label} className="w-full">
-
-                        {item.dropdown ? (
-                            <>
-                                <button
-                                    className="w-full py-3 flex justify-between items-center text-secondary font-semibold border-b"
-                                    onClick={() => toggle(item.label)}
-                                >
-                                    {item.label}
-                                    {/* <Image
-                                        src="/assets/icon/arrowDown.svg"
-                                        width={18}
-                                        height={18}
-                                        alt="open"
-                                        className={`${openSection === item.label ? "rotate-180" : ""} transition`}
-                                    /> */}
-                                    <ChevronDown size={16} />
-                                </button>
-
-                                {openSection === item.label && (
-                                    <div className="pl-2 py-2">
-                                        <Dropdown label={item.label} />
-                                    </div>
-                                )}
-                            </>
-                        ) : (
-                            <Link
-                                href={item.href}
-                                onClick={onClose}
-                                className="w-full py-3 block border-b text-secondary font-semibold"
-                            >
-                                {item.label}
-                            </Link>
-                        )}
-                    </div>
-                ))}
-
+  return (
+    <div className="fixed inset-0 top-14 md:top-16 bg-white z-40 overflow-y-auto">
+      <nav className="flex flex-col min-h-full">
+        {navBarItems.map((item) => (
+          <div key={item.label} className="w-full border-b border-gray-200">
+            {item.dropdown ? (
+              <>
                 <button
-                    onClick={() => {
-                        onClose();
-                        window.dispatchEvent(new CustomEvent("openQuoteModal"));
-                    }}
-                    // onClick={onClose}
-                    className="mt-4 bg-primary text-white text-center py-3 rounded-md font-medium"
+                  className="w-full px-4 py-4 flex justify-between items-center text-secondary font-semibold hover:bg-gray-50 active:bg-gray-100"
+                  onClick={() => toggle(item.label)}
                 >
-                    <span className="flex items-center gap-2">
-                        Get a Quote
-                        <span>
-                            <Image src="/assets/icon/arrowRight.svg" width={20} height={20} alt="Get a Quote" />
-                        </span>
-                    </span>
+                  <span className="font-heading text-base">{item.label}</span>
+                  {openSection === item.label ? (
+                    <ChevronUp size={20} className="text-primary" />
+                  ) : (
+                    <ChevronDown size={20} className="text-secondary" />
+                  )}
                 </button>
-            </nav>
+
+                {openSection === item.label && (
+                  <div className="bg-gray-50">
+                    <MobileDropdown label={item.label} onNavigate={onClose} />
+                  </div>
+                )}
+              </>
+            ) : (
+              <Link
+                href={item.href}
+                onClick={onClose}
+                className="w-full px-4 py-4 block text-secondary font-semibold hover:bg-gray-50 active:bg-gray-100"
+              >
+                <span className="font-heading text-base">{item.label}</span>
+              </Link>
+            )}
+          </div>
+        ))}
+
+        <div className="px-4 py-6 mt-auto">
+          <button
+            onClick={() => {
+              onClose();
+              window.dispatchEvent(new CustomEvent("openQuoteModal"));
+            }}
+            className="w-full bg-primary text-white text-center py-3 rounded-md font-medium hover:bg-primary/90 active:bg-primary/80 transition-colors"
+          >
+            <span className="flex items-center justify-between px-1 gap-2 font-heading">
+              Get a Quote
+              <Image
+                src="/assets/icon/arrowRight.svg"
+                width={20}
+                height={20}
+                alt="Get a Quote"
+              />
+            </span>
+          </button>
         </div>
-    );
+      </nav>
+    </div>
+  );
 }
