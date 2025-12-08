@@ -218,7 +218,7 @@ export default function Footer() {
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <p className="text-sm text-white leading-relaxed truncate">
+                <p className="text-sm text-white leading-relaxed">
                   A2/57, Shreeji Vila Duplex 1,
                   <br />
                   Near Vaikunth 2, New VIP Road, Sayajigunj, Vadodara - 390018,

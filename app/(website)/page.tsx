@@ -13,9 +13,6 @@ import Testimonials from "@/components/common/Testimonials";
 import ContactForm from "@/components/common/ContactForm";
 import InsightsUpdates from "@/components/common/InsightsUpdates";
 import CallToAction from "@/components/others/CallToAction";
-import Footer from "@/components/common/Footer";
-
-
 
 export default function Home() {
   const homePageBanner = [
@@ -65,26 +62,33 @@ export default function Home() {
         <AboutInfo data={aboutInfoData} />
         <StatisticContainer />
         <IndustryWeServe />
-        <OurProduct title="Specialty Chemicals for Every Need" subtitle="From raw materials to advanced formulations, our product range delivers performance, quality, and reliability for all industries." />
+        <OurProduct
+          title="Specialty Chemicals for Every Need"
+          subtitle="From raw materials to advanced formulations, our product range delivers performance, quality, and reliability for all industries."
+        />
         <Partnership />
         <WhyChooseUs />
         <Testimonials />
         <ContactForm />
         <InsightsUpdates />
         <CallToAction />
+
         {/* Whatsapp floating icon */}
         <Link
           href="https://wa.me/919999999999"
           target="_blank"
-          className="fixed z-50 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-[#4BAE4F] text-white shadow-lg hover:bg-[#4BAE4F]/50 rounded-lg transition bottom-4 right-6 md:bottom-28 md:right-6 sm:bottom-6 sm:right-6"
+          className="fixed z-50 flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2 bg-[#4BAE4F] text-white shadow-lg hover:bg-[#4BAE4F]/80 rounded-full transition bottom-4 right-4 md:bottom-28 md:right-6"
         >
           <Image
             src="/assets/icon/whatsapp.svg"
             alt="Whatsapp"
-            className="w-4 h-4"
-            width={40}
-            height={40}
+            width={24}
+            height={24}
+            className="w-4 h-4 sm:w-5 sm:h-5"
           />
+          <span className="hidden sm:inline text-sm font-medium">
+            Let&apos;s Connect
+          </span>
         </Link>
       </div>
     </>
