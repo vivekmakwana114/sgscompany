@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 interface FAQItem {
   id: number;
@@ -8,7 +9,7 @@ interface FAQItem {
   answer: string;
 }
 
-const faqData: FAQItem[] = [
+const faqData = [
   {
     id: 1,
     question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?",
@@ -53,37 +54,46 @@ const faqData: FAQItem[] = [
   },
 ];
 
-export default function FAQ() {
+export default function FAQ({ items = faqData }: { items?: FAQItem[] }) {
   const [openId, setOpenId] = useState<number | null>(1);
+
+  const pathname = usePathname();
+  const IsFAQPage = pathname.includes("/faq");
 
   const toggleFAQ = (id: number) => {
     setOpenId(openId === id ? null : id);
   };
 
   return (
-    <div className="w-full px-4 md:px-10 py-10 bg-art-board">
-      <p className="text-sm text-primary font-medium tracking-wide mb-2">
-        <span className="flex items-end">
-          FAQ&apos;s
-          <Image
-            src="/assets/icon/horizontal_black.svg"
-            alt="line"
-            width={40}
-            height={40}
-            className="ml-1 pb-1"
-          />
-        </span>
-      </p>
-      <h2 className="font-heading text-black text-3xl md:text-4xl font-bold mb-4">
-        Frequently Asked Questions
-      </h2>
-      <p className="font-desc text-secondary max-w-3xl mb-10">
-        We cater to a multitude of sectors, providing specialized chemical
-        solutions that drive success and innovation.
-      </p>
+    <div className="w-full px-4 md:px-10 pb-5 bg-art-board">
+      {!IsFAQPage && (
+        <>
+          <p className="text-sm text-primary font-medium tracking-wide mb-2">
+            <span className="flex items-end">
+              FAQ&apos;s
+              <Image
+                src="/assets/icon/horizontal_black.svg"
+                alt="line"
+                width={40}
+                height={40}
+                className="ml-1 pb-1"
+              />
+            </span>
+          </p>
+
+          <h2 className="font-heading text-black text-3xl md:text-4xl font-bold mb-4">
+            Frequently Asked Questions
+          </h2>
+
+          <p className="font-desc text-secondary max-w-3xl mb-10">
+            We cater to a multitude of sectors, providing specialized chemical
+            solutions that drive success and innovation.
+          </p>
+        </>
+      )}
 
       <div className="space-y-4">
-        {faqData.map((item) => (
+        {items.map((item) => (
           <div
             key={item.id}
             className={`rounded-md overflow-hidden transition-all duration-300 bg-dark-sec`}

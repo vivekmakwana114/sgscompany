@@ -6,7 +6,7 @@ export default {
     about: '/about',
     blog:"/blog",
     contact: '/contact',
-    privacyPolicy: 'privacy-policy',
+    privacyPolicy: '/privacy-policy',
     terms: '/terms-service',
     faq: '/faq',
 }

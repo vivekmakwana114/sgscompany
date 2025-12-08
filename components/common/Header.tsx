@@ -42,10 +42,11 @@ export default function Header() {
     return () => window.removeEventListener("openQuoteModal", handler);
   }, []);
 
-  const headerClasses =
-    isHome && !scrolled
-      ? "bg-transparent text-white"
-      : "bg-art-board text-secondary shadow-sm";
+  const headerClasses = mobileMenuOpen
+    ? "bg-white text-secondary shadow-sm"
+    : isHome && !scrolled
+    ? "bg-transparent text-white"
+    : "bg-art-board text-secondary shadow-sm";
 
   const textColor =
     isHome && !scrolled
@@ -67,9 +68,9 @@ export default function Header() {
                 : "/assets/icon/logo_white.svg"
             }
             alt="Company Logo"
-            width={60}
-            height={60}
-            className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 object-contain"
+            width={200}
+            height={200}
+            className="w-18 h-18 sm:w-28 sm:h-28 md:w-26 md:h-26 object-contain"
           />
         </Link>
 
@@ -124,7 +125,7 @@ export default function Header() {
           </button>
 
           <button
-            className="lg:hidden"
+            className="lg:hidden w-8 h-8 flex items-center justify-center"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             <Image
@@ -132,7 +133,9 @@ export default function Header() {
               width={28}
               height={28}
               alt="menu"
-              className={isHome && !scrolled ? "" : "invert"}
+              className={
+                mobileMenuOpen || !(isHome && !scrolled) ? "invert" : ""
+              }
             />
           </button>
         </div>

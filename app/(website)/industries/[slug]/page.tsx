@@ -10,6 +10,7 @@ import CallToAction2 from "@/components/others/CallToAction2";
 import WhyChooseUs from "@/components/common/WhyChooseUs";
 import ContactForm from "@/components/common/ContactForm";
 import FAQ from "@/components/common/FAQ";
+import PageNotFound from "@/components/static/PageNotFound";
 
 export default function IndustryDetailPage() {
   const params = useParams();
@@ -18,7 +19,7 @@ export default function IndustryDetailPage() {
   const industry = getIndustryBySlug(slug);
 
   if (!industry) {
-    notFound();
+    return <PageNotFound />;
   }
 
   const breadcrumbName = slug

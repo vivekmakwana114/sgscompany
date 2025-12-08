@@ -97,7 +97,7 @@ export default function ContactForm() {
   };
 
   return (
-    <section className="bg-art-board py-12 md:py-16 lg:py-8">
+    <section className="bg-art-board py-6 md:py-16 lg:py-8">
       <div className="px-4 md:px-10 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           <div>

@@ -34,7 +34,6 @@ export default function OurProduct({
     setVisibleCount((prev) => prev + 9);
   };
 
-  // Filter products based on selected category
   const filteredProducts =
     selectedCategory === "All"
       ? productsList
@@ -42,7 +41,6 @@ export default function OurProduct({
 
   return (
     <div className="w-full px-4 md:px-10 py-10 bg-dark-sec">
-      {/* Our Products section title - Hidden on industries slug pages */}
       {!usePathname().includes("/industries/") && (
         <p className="text-sm text-primary font-medium tracking-wide">
           <span className="flex items-end mt-2">
@@ -64,7 +62,6 @@ export default function OurProduct({
         {subtitle}
       </p>
 
-      {/* Category Filter - Only shows when showFilter is true */}
       {showFilter && (
         <div className="mb-8 overflow-x-auto pb-2 hide-scrollbar">
           <div className="flex gap-3 min-w-max md:min-w-0">

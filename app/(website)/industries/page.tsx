@@ -2,7 +2,6 @@
 import Banner from '@/components/common/Banner';
 import ContactForm from '@/components/common/ContactForm';
 import FAQ from '@/components/common/FAQ';
-import Footer from '@/components/common/Footer';
 import IndustriesGrid from '@/components/common/IndustriesGrid';
 import StatisticContainer from '@/components/common/StatisticContainer';
 import WhyChooseUs from '@/components/common/WhyChooseUs';

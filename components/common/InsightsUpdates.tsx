@@ -50,8 +50,8 @@ const blogPosts: BlogPost[] = [
 
 export default function InsightsUpdates() {
   return (
-    <section className="bg-art-board py-10 md:py-8 lg:py-8">
-      <div className="px-4 md:px-10 py-10">
+    <section className="bg-art-board md:py-8 lg:py-8">
+      <div className="px-4 md:px-10">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8 md:mb-12 gap-4">
           <div className="mb-0">
             <p className="text-sm text-primary font-medium tracking-wide">
@@ -101,7 +101,7 @@ export default function InsightsUpdates() {
               className="bg-art-board rounded-xl overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-border"
             >
               <div className="flex flex-col sm:flex-row gap-4">
-                <div className="relative w-full sm:w-80 h-48 sm:h-auto shrink-0">
+                <div className="relative w-full sm:w-80 h-48 sm:h-auto">
                   <Image
                     src={post.image}
                     alt={post.title}
