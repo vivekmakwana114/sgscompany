@@ -18,7 +18,7 @@ export default function Home() {
   const homePageBanner = [
     {
       image: "/assets/banner/homePageBanner.png",
-      title: "Reliable Chemical Solutions for Every Industry - Test Shivam",
+      title: "Reliable Chemical Solutions for Every Industry - Shivam",
       subtitle:
         "SGS & Company is a trusted distributor of specialty and industrial chemicals, delivering quality, compliance, and on-time supply to businesses across India.",
       buttonPrimary: "Get a Quote",
