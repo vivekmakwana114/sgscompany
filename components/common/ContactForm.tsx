@@ -27,39 +27,12 @@ export default function ContactForm() {
     message: "",
   });
 
+  const [submitStatus, setSubmitStatus] = useState<{
+    message: string;
+    type: "default" | "success" | "submitting" | "error";
+  }>({ message: "", type: "default" });
+
   const [errors, setErrors] = useState<FormErrors>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const validateForm = (): boolean => {
-    const newErrors: FormErrors = {};
-
-    if (!formData.fullName.trim()) {
-      newErrors.fullName = "Full name is required";
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Please enter a valid email address";
-    }
-
-    if (!formData.phone.trim()) {
-      newErrors.phone = "Phone number is required";
-    } else if (!/^[+]?[\d\s-()]{10,}$/.test(formData.phone)) {
-      newErrors.phone = "Please enter a valid phone number";
-    }
-
-    if (!formData.industry) {
-      newErrors.industry = "Please select an industry";
-    }
-
-    if (!formData.message.trim()) {
-      newErrors.message = "Message is required";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -76,24 +49,83 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validateForm()) {
+    setSubmitStatus({ message: "", type: "submitting" });
+
+    const newErrors: Partial<FormErrors> = {};
+
+    if (!formData.fullName.trim()) {
+      newErrors.fullName = "Name is required";
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = "Enter a valid email address";
+    }
+
+    if (!formData.phone) {
+      newErrors.phone = "Phone number is required";
+    }
+
+    if (!formData.industry.trim()) {
+      newErrors.industry = "Industry is required";
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = "Message cannot be empty";
+    }
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors((prev) => ({ ...prev, ...newErrors }));
+      setSubmitStatus({ message: "", type: "default" });
       return;
     }
 
-    setIsSubmitting(true);
+    setErrors({
+      fullName: "",
+      email: "",
+      phone: "",
+      industry: "",
+      message: "",
+    });
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setSubmitStatus({
+          message: "Your message has been sent successfully!",
+          type: "success",
+        });
+        setFormData({
+          fullName: "",
+          email: "",
+          phone: "",
+          industry: "",
+          message: "",
+        });
+        //  if (onClose) {
+        //    setTimeout(onClose, 2000);
+        //  }
+      } else {
+        setSubmitStatus({ message: "error: " + result.error, type: "error" });
+      }
+    } catch (error) {
+      console.log(error);
+      setSubmitStatus({ message: "Failed to send message", type: "error" });
+    }
 
     setTimeout(() => {
-      console.log("Form submitted:", formData);
-      alert("Thank you for contacting us! We will get back to you soon.");
-      setFormData({
-        fullName: "",
-        email: "",
-        phone: "",
-        industry: "",
-        message: "",
-      });
-      setIsSubmitting(false);
-    }, 1000);
+      setSubmitStatus({ message: "", type: "default" });
+    }, 2000);
   };
 
   return (
@@ -245,6 +277,12 @@ export default function ContactForm() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
+                    onInput={(e) => {
+                      e.currentTarget.value = e.currentTarget.value.replace(
+                        /[^+\d]/g,
+                        ""
+                      );
+                    }}
                     className={`text-secondary w-full px-4 py-3 border bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary ${
                       errors.phone ? "border-red-500" : "border-border"
                     }`}
@@ -312,11 +350,24 @@ export default function ContactForm() {
 
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={submitStatus.type === "submitting"}
                 className="w-full bg-primary hover:bg-primary/70 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isSubmitting ? "Submitting..." : "Submit"}
+                {submitStatus.type === "submitting"
+                  ? "Submitting..."
+                  : "Submit"}
               </button>
+              {submitStatus.message && (
+                <p
+                  className={`text-center text-sm mt-2 ${
+                    submitStatus.type === "success"
+                      ? "text-green-500"
+                      : "text-red-500"
+                  }`}
+                >
+                  {submitStatus.message}
+                </p>
+              )}
             </form>
           </div>
         </div>
