@@ -109,7 +109,7 @@ export default function Header() {
         <div className="flex-1 flex justify-end items-center gap-3">
           <button
             onClick={() => setQuoteModalOpen(true)}
-            className="px-4 py-2 rounded-md font-medium transition bg-primary text-white hover:bg-primary/80 whitespace-nowrap text-sm md:text-base"
+            className="px-4 py-2 rounded-md font-medium hover:cursor-pointer transition bg-primary text-white hover:bg-primary/80 whitespace-nowrap text-sm md:text-base"
           >
             <span className="flex items-center gap-2">
               Get a Quote

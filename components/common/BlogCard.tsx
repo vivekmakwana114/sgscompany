@@ -1,58 +1,47 @@
- "use client";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { BlogPost } from "@/data/blogData";
 
 interface BlogCardProps {
-  slug: string;
-  image: string;
-  category: string;
-  title: string;
-  author: string;
-  date: string;
+  post: BlogPost;
 }
 
-export default function BlogCard({
-  slug,
-  image,
-  category,
-  title,
-  author,
-  date,
-}: BlogCardProps) {
+export default function BlogCard({ post }: BlogCardProps) {
   return (
     <Link
-      href={`/blog/${slug}`}
-      className="flex w-[650px] h-[170px] bg-white px-4 md:px-10 border border-border rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300"
+      href={`/blog/${post.slug}`}
+      className="flex flex-col sm:flex-row w-full bg-white p-4 border border-border rounded-xl overflow-hidden hover:shadow-md transition-all duration-300 group"
     >
-      {/* Left Image */}
-      <div className="relative w-28 sm:w-44 h-32 sm:h-32 shrink-0">
+      <div className="relative w-full sm:w-[280px] h-[150px] md:h-[164px] shrink-0 rounded-md overflow-hidden">
         <Image
-          src={image}
-          alt={title}
+          src={post.image}
+          alt={post.title}
           fill
-          className="object-cover"
+          className="object-cover group-hover:scale-105 transition-transform duration-500"
         />
       </div>
 
-      {/* Right Content */}
-      <div className="flex-1 p-4">
+      <div className="flex-1 bg-white mt-2 sm:ml-3 flex flex-col">
+        <div className="flex flex-wrap gap-2 mb-2">
+          {post.categories.map((cat, index) => (
+            <span
+              key={index}
+              className="inline-block px-3 py-1 w-fit bg-secondary/10 text-black text-xs font-medium rounded-md"
+            >
+              {cat}
+            </span>
+          ))}
+        </div>
 
-        {/* Category */}
-        <span className="inline-block px-3 py-1 bg-secondary/20 text-secondary text-xs font-medium rounded-md">
-          {category}
-        </span>
-
-        {/* Title */}
-        <h3 className="text-base sm:text-lg font-semibold text-gray-900 mt-2 line-clamp-2">
-          {title}
+        <h3 className="text-md sm:text-xl font-bold text-black line-clamp-2 md:mb-12 mb-2 group-hover:text-primary transition-colors">
+          {post.title}
         </h3>
 
-        {/* Author + Date */}
-        <div className="flex items-center gap-4 text-xs sm:text-sm text-gray-500 mt-3">
-          <span>{author}</span>
-          <span className="w-1 h-1 bg-gray-400 rounded-full"></span>
-          <span>{date}</span>
+        <div className="flex items-center gap-2 text-sm text-secondary">
+          <span className="text-secondary">{post.author}</span>
+          <span className="text-secondary/30">|</span>
+          <span className="text-secondary">{post.date}</span>
         </div>
       </div>
     </Link>
