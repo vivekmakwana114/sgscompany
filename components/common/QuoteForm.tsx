@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 
 export default function QuoteForm({ onClose }: { onClose?: () => void }) {
-  const profileImage = "/assets/icon/profileImage.svg";
   const fallBackImage = "/assets/icon/circleUser.svg";
 
   const [formData, setFormData] = useState({
@@ -18,6 +17,7 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
     fullName: string;
     email: string;
     phone: string;
+    industry: string;
     message: string;
   };
 
@@ -25,8 +25,14 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
     fullName: "",
     email: "",
     phone: "",
+    industry: "",
     message: "",
   });
+
+  const [submitStatus, setSubmitStatus] = useState<{
+    message: string;
+    type: "default" |"success" | "submitting" | "error" | null;
+  }>({ message: "", type: "default" });
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -41,8 +47,10 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    setSubmitStatus({ message: "", type: "submitting" });
 
     const newErrors: Partial<ErrorState> = {};
 
@@ -56,10 +64,12 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
       newErrors.email = "Enter a valid email address";
     }
 
-    if (!formData.phone.trim()) {
+    if (!formData.phone) {
       newErrors.phone = "Phone number is required";
-    } else if (!/^\d{10}$/.test(formData.phone)) {
-      newErrors.phone = "Phone number must be 10 digits";
+    }
+
+    if (!formData.industry.trim()) {
+      newErrors.industry = "Industry is required";
     }
 
     if (!formData.message.trim()) {
@@ -68,13 +78,88 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
 
     if (Object.keys(newErrors).length > 0) {
       setErrors((prev) => ({ ...prev, ...newErrors }));
+      setSubmitStatus({ message: "", type: "default" });
+
       return;
     }
 
-    setErrors({ fullName: "", email: "", phone: "", message: "" });
+    setErrors({
+      fullName: "",
+      email: "",
+      phone: "",
+      industry: "",
+      message: "",
+    });
 
-    console.log(formData, "Form submitted!");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setSubmitStatus({
+          message: "Your message has been sent successfully!",
+          type: "success",
+        });
+        setFormData({
+          fullName: "",
+          email: "",
+          phone: "",
+          industry: "",
+          message: "",
+        });
+        if (onClose) {
+          setTimeout(onClose, 2000);
+        }
+      } else {
+        setSubmitStatus({ message: "error: " + result.error, type: "error" });
+      }
+    } catch (error) {
+      console.log(error);
+      setSubmitStatus({ message: "Failed to send message", type: "error" });
+    }
+
+    setTimeout(() => {
+      setSubmitStatus({ message: "", type: "default" });
+    }, 2000);
   };
+
+  const testimonials = [
+    {
+      quote:
+        "SGS & Company has been our trusted supplier for years. Their product quality and timely support help us keep our operations running smoothly.",
+      name: "Chetan Bhagat",
+      designation: "Procurement Head, Pharma Industry",
+      image: "/assets/icon/profileImage.svg",
+    },
+    {
+      quote:
+        "The consistency in quality and supply chain reliability provided by SGS is unmatched. Highly recommended partner.",
+      name: "Rohan Sharma",
+      designation: "Operations Manager, Chemical Corp",
+      image: "/assets/icon/profileImage2.svg",
+    },
+  ];
+
+  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+
+  const nextTestimonial = () => {
+    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+  };
+
+  const prevTestimonial = () => {
+    setCurrentTestimonial((prev) =>
+      prev === 0 ? testimonials.length - 1 : prev - 1
+    );
+  };
+
+  const { quote, name, designation, image } = testimonials[currentTestimonial];
 
   return (
     <section className="w-full min-h-screen lg:min-h-0 lg:h-auto max-w-7xl mx-auto bg-white lg:rounded-xl overflow-hidden shadow-lg flex flex-col lg:flex-row">
@@ -111,17 +196,15 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
             Reliable long-term partner
           </h3>
 
-          <blockquote className="font-testimonial italic text-lg  font-medium leading-relaxed max-w-md pb-6">
-            &quot;SGS & Company has been our trusted supplier for years. Their
-            product quality and timely support help us keep our operations
-            running smoothly.&quot;
+          <blockquote className="font-testimonial italic text-lg  font-medium leading-relaxed max-w-md pb-6 min-h-[120px]">
+            &quot;{quote}&quot;
           </blockquote>
 
           <div className="mt-10 flex justify-between items-center">
             <div className="flex items-center gap-3">
               <Image
-                src={profileImage}
-                alt="Person"
+                src={image}
+                alt={name}
                 width={50}
                 height={50}
                 className="rounded-full border border-border"
@@ -131,9 +214,9 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
                 }}
               />
               <div>
-                <h4 className="font-bold font-desc">Chetan Bhagat</h4>
+                <h4 className="font-bold font-desc">{name}</h4>
                 <p className="text-xs opacity-100 font-light font-desc">
-                  Procurement Head, Pharma Industry
+                  {designation}
                 </p>
               </div>
             </div>
@@ -141,6 +224,7 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
             <div className="flex gap-3">
               <button
                 type="button"
+                onClick={prevTestimonial}
                 className="w-8 h-8 px-2 py-2 rounded-sm bg-white flex items-center justify-center hover:bg-white/80"
               >
                 <span className="hidden md:flex">
@@ -154,6 +238,7 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
               </button>
               <button
                 type="button"
+                onClick={nextTestimonial}
                 className="w-8 h-8 px-2 py-2 rounded-sm bg-white flex items-center justify-center hover:bg-white/80"
               >
                 <span className="hidden md:flex">
@@ -193,9 +278,10 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
             <label className="block text-white mb-1 text-sm">Full Name*</label>
             <input
               type="text"
-              className="w-full rounded-md bg-white border placeholder:text-secondary border-white/20 px-3 py-2 text-sm"
+              className="text-black w-full rounded-md bg-white border placeholder:text-secondary border-white/20 px-3 py-2 text-sm"
               placeholder="Enter your full name"
               name="fullName"
+              required
               value={formData?.fullName}
               onChange={handleChange}
             />
@@ -209,9 +295,10 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
               <label className="block mb-1 text-white text-sm">Email*</label>
               <input
                 type="email"
-                className="w-full rounded-md bg-white placeholder:text-secondary border border-white/20 px-3 py-2 text-sm"
+                className="text-black w-full rounded-md bg-white placeholder:text-secondary border border-white/20 px-3 py-2 text-sm"
                 placeholder="e.g. example@gmail.com"
                 name="email"
+                required
                 value={formData?.email}
                 onChange={handleChange}
               />
@@ -225,12 +312,19 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
                 Phone Number*
               </label>
               <input
-                type="text"
-                className="w-full rounded-md bg-white placeholder:text-secondary border border-white/20 px-3 py-2 text-sm"
-                placeholder="+91 XXX XXX XXXX"
+                type="tel"
+                className="text-black w-full rounded-md bg-white placeholder:text-secondary border border-white/20 px-3 py-2 text-sm"
+                placeholder="+91 98765 43210"
                 name="phone"
+                required
                 value={formData?.phone}
                 onChange={handleChange}
+                onInput={(e) => {
+                  e.currentTarget.value = e.currentTarget.value.replace(
+                    /[^+\d]/g,
+                    ""
+                  );
+                }}
               />
               {errors.phone && (
                 <p className="text-red-500 text-sm">{errors.phone}</p>
@@ -240,11 +334,12 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
 
           <div>
             <label className="block mb-1 text-white text-sm">
-              Select Industry
+              Select Industry*
             </label>
             <select
               className="w-full rounded-md bg-white text-secondary border border-white/20 px-3 py-2 text-sm"
               name="industry"
+              required
               value={formData.industry}
               onChange={handleChange}
             >
@@ -258,7 +353,7 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
           <div>
             <label className="block mb-1 text-white text-sm">Message</label>
             <textarea
-              className="w-full rounded-md bg-white border placeholder:text-secondary border-white/20 px-3 py-2 text-sm h-24"
+              className="text-black w-full rounded-md bg-white border placeholder:text-secondary border-white/20 px-3 py-2 text-sm h-24"
               placeholder="Enter your message / requirement"
               name="message"
               value={formData.message}
@@ -270,11 +365,25 @@ export default function QuoteForm({ onClose }: { onClose?: () => void }) {
           </div>
 
           <button
-            type="submit"
-            className="w-full bg-primary text-white py-2 rounded-md text-sm font-medium hover:opacity-90"
-          >
-            Submit
-          </button>
+                type="submit"
+                disabled={submitStatus.type === "submitting"}
+                className="w-full bg-primary hover:bg-primary/70 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {submitStatus.type === "submitting"
+                  ? "Submitting..."
+                  : "Submit"}
+              </button>
+              {submitStatus.message && (
+                <p
+                  className={`text-center text-sm mt-2 ${
+                    submitStatus.type === "success"
+                      ? "text-green-500"
+                      : "text-red-500"
+                  }`}
+                >
+                  {submitStatus.message}
+                </p>
+              )}
         </form>
       </div>
     </section>
