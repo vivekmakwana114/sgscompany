@@ -2,7 +2,7 @@
 import Image from "next/image";
 
 interface BulletItem {
-  title?:string;
+  title?: string;
   text: string;
 }
 
@@ -18,7 +18,7 @@ export default function LegalSection({
   bullets,
 }: LegalSectionProps) {
   return (
-    <div className="mb-12">
+    <div className="mb-8">
       <h2 className="text-xl md:text-2xl font-semibold mb-4 text-black">
         {heading}
       </h2>
@@ -44,8 +44,12 @@ export default function LegalSection({
                 height={8}
               />
               <div className="w-auto md:w-[70%]">
-              <span className="text-black font-semibold whitespace-nowrap">{b.title}</span>
-              <span className={`${b.title ? 'pl-2' : ''} text-secondary`}>{b.text}</span>
+                <span className="text-black font-semibold whitespace-nowrap">
+                  {b.title}
+                </span>
+                <span className={`${b.title ? "pl-2" : ""} text-secondary`}>
+                  {b.text}
+                </span>
               </div>
             </li>
           ))}

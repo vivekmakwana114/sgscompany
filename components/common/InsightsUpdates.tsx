@@ -3,6 +3,8 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import routes from "@/app/routes";
+import { blogData } from "@/data/blogData";
+import BlogCard from "./BlogCard";
 
 interface BlogPost {
   id: number;
@@ -95,69 +97,10 @@ export default function InsightsUpdates() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-          {blogPosts.map((post) => (
-            <article
-              key={post.id}
-              className="bg-art-board rounded-xl overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-border"
-            >
-              <div className="flex flex-col sm:flex-row gap-4">
-                <div className="relative w-full sm:w-80 h-48 sm:h-auto">
-                  <Image
-                    src={post.image}
-                    alt={post.title}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-
-                <div className="flex-1 p-2 sm:p-2 flex flex-col justify-between">
-                  <div>
-                    <span className="inline-block p-2 py-1 bg-secondary/20 text-black text-xs font-medium rounded-md mb-3">
-                      {post.category}
-                    </span>
-
-                    <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-3 line-clamp-2 hover:text-primary transition-colors cursor-pointer">
-                      {post.title}
-                    </h3>
-                  </div>
-
-                  <div className="flex items-center gap-4 text-sm text-gray-600">
-                    <div className="flex items-center gap-2">
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                        />
-                      </svg>
-                      <span>{post.author}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                        />
-                      </svg>
-                      <span>{post.date}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
+          {blogData.slice(0, 4).map((post) => (
+            <div key={post.id} className="h-full">
+              <BlogCard post={post} />
+            </div>
           ))}
         </div>
       </div>
