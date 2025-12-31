@@ -27,7 +27,7 @@ export default function CompanyValues() {
             <span className="text-primary font-medium text-sm uppercase tracking-wider">
               Company Overview
             </span>
-            <div className="h-px w-10 bg-black/50"></div>
+            <div className="h-px w-10 bg-black/50 mt-2"></div>
           </div>
 
           <h2 className="font-heading text-3xl md:text-5xl font-bold text-black mb-6 leading-tight">
@@ -37,12 +37,7 @@ export default function CompanyValues() {
           </h2>
 
           <p className="font-desc text-secondary text-base md:text-lg leading-relaxed mb-10">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat. Duis aute irure dolor in
-            reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-            pariatur.
+            For over 10 years, we&apos;ve understood something fundamental: when your production depends on chemical supply, every delay costs money, every quality issue creates risk, and every broken promise damages trust. That&apos;s why we built SGS & Company differently.
           </p>
 
           <div>
@@ -96,17 +91,7 @@ export default function CompanyValues() {
               }`}
             >
               <p className="font-desc text-secondary text-sm md:text-base leading-relaxed">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor
-                in reprehenderit in voluptate velit esse cillum dolore eu fugiat
-                nulla pariatur. Excepteur sint occaecat cupidatat non proident,
-                sunt in culpa qui officia deserunt mollit anim id est laborum.
-                Duis aute irure dolor in reprehenderit in voluptate velit esse
-                cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                cupidatat non proident, sunt in culpa qui officia deserunt
-                mollit anim id est laborum.
+                To be India&apos;s most reliable chemical supplier by delivering consistent quality, maintaining extensive inventory, and supporting our clients with expert technical guidance. We exist to ensure that no production line stops due to chemical supply issues.
               </p>
             </div>
           </div>
@@ -138,10 +123,7 @@ export default function CompanyValues() {
               }`}
             >
               <p className="font-desc text-secondary text-sm md:text-base leading-relaxed">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                nisi ut aliquip ex ea commodo consequat.
+                To strengthen India&apos;s industrial growth by providing seamless access to quality chemicals, building long-term partnerships where our success is measured by our client&apos;s operational excellence.
               </p>
             </div>
           </div>
