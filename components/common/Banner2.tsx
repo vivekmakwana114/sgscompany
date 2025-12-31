@@ -11,7 +11,7 @@ interface Banner2Props {
   image?: string;
   rightImage?: string;
   title: string;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
   breadcrumbs: Breadcrumb[];
 }
 
@@ -106,13 +106,13 @@ export default function Banner2({
               {title}
             </h1>
             {subtitle && (
-              <p
+              <div
                 className={`text-base md:text-lg ${
                   rightImage ? "max-w-full" : "max-w-3xl"
                 } ${image ? "text-white opacity-90" : "text-secondary"}`}
               >
                 {subtitle}
-              </p>
+              </div>
             )}
           </div>
         </div>

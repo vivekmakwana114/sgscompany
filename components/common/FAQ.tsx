@@ -12,45 +12,51 @@ interface FAQItem {
 const faqData = [
   {
     id: 1,
-    question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?",
+    question: "Q: What information should I include in my inquiry?",
     answer:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "For the fastest response, please include: your company name, contact details, specific chemicals needed, required quantities, delivery location, and timeline. Any technical specifications or grade requirements are also helpful.",
   },
   {
     id: 2,
-    question: "Phasellus eget leo a est tincidunt tincidunt non nec erat.",
+    question: "Q: How quickly do you respond to inquiries?",
     answer:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "We respond to all inquiries within 24 hours during business days. Urgent requests receive priority attention, often within 2-4 hours.",
   },
   {
     id: 3,
-    question: "Vivamus lacinia odio vitae vestibulum.",
+    question: "Q: I need chemicals urgently. Can you help?",
     answer:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "Absolutely. Call us directly at +91 9727710583 for urgent requirements. For stocked items, we can arrange same-day or next-day dispatch.",
   },
   {
     id: 4,
-    question: "Curabitur id sapien vitae lectus sollicitudin dictum.",
+    question: "Q: What areas do you deliver to?",
     answer:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "While based in Vadodara, Gujarat, we deliver across India through our logistics network. We regularly serve clients in Gujarat, Maharashtra, Rajasthan, Karnataka, Tamil Nadu, Haryana, Uttar Pradesh and major states of India.",
   },
   {
     id: 5,
-    question: "Sed at lacus in nisi pulvinar tempor.",
+    question: "Q: Do you handle international inquiries?",
     answer:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "Yes, we do serve the International market. We export to Singapore, UAE, Kenya, Africa and across the globe. However, we can discuss specific international requirements on a case-by-case basis.",
   },
   {
     id: 6,
-    question: "Curabitur id sapien vitae lectus sollicitudin dictum.",
+    question: "Q: Can I get technical support for chemical applications?",
     answer:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "Yes. Our team includes chemical engineers who can provide guidance on product selection, handling, safety protocols, and application requirements.",
   },
   {
     id: 7,
-    question: "Sed at lacus in nisi pulvinar tempor.",
+    question: "Q: Can I visit your facility to see the warehouse?",
     answer:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "Yes! We welcome facility visits. Please schedule an appointment by calling +91 9727710583 so we can ensure our team is available to assist you properly.",
+  },
+  {
+    id: 8,
+    question: "Q: Do you provide product samples?",
+    answer:
+      "Yes, we can provide samples for evaluation. Contact us with your specific requirements, and we'll arrange sample delivery.",
   },
 ];
 
@@ -86,8 +92,7 @@ export default function FAQ({ items = faqData }: { items?: FAQItem[] }) {
           </h2>
 
           <p className="font-desc text-secondary max-w-3xl mb-10">
-            We cater to a multitude of sectors, providing specialized chemical
-            solutions that drive success and innovation.
+            Common Questions About Reaching Us
           </p>
         </>
       )}

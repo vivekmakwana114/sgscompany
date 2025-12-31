@@ -7,8 +7,19 @@ const ContactPage = () => {
   return (
     <div>
       <Banner2
-        title="We're here to help you"
-        subtitle="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+        title="Let's Start a Conversation"
+        subtitle={
+          <>
+            At SGS & Company, we understand that every inquiry matters. Whether
+            you&apos;re looking for a reliable Zinc Oxide supplier, need urgent
+            Bleaching Powder delivery, or want to discuss long-term chemical
+            supply partnerships, our experienced team is ready to assist.
+            <br />
+            <br /> We respond to all inquiries within 24 hours and provide
+            detailed quotations with complete product specifications,
+            certifications, and delivery timelines.
+          </>
+        }
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Contact", href: "/contact" },

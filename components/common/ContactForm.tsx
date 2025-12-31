@@ -149,10 +149,10 @@ export default function ContactForm() {
               We&apos;re here to help You
             </h2>
             <p className="text-sm md:text-base text-secondary mb-8 ">
-              Stay connected with us for quick support.
+              Please include your company name, contact number, required chemicals, quantities, and delivery location to ensure a faster response.
             </p>
 
-            <div className="space-y-6 mb-8 mt-10 md:mt-52">
+            <div className="space-y-6 mb-8 mt-10 md:mt-48">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 flex items-center justify-center rounded-lg shrink-0">
                   <Image
