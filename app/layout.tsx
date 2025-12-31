@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/common/Header";
 import { montserrat, inter } from "./font";
 import Footer from "@/components/common/Footer";
+import WhatsAppButton from "@/components/common/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "SGS Company",
@@ -20,6 +21,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

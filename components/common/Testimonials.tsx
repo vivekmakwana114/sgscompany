@@ -95,7 +95,7 @@ export default function Testimonials() {
             </span>
           </p>
           <h2 className="text-2xl pt-3 md:text-3xl lg:text-4xl font-bold text-black">
-            Building Trust Through Every Delivery
+           Trusted by India&apos;s Industrial Leaders
           </h2>
           <p className="text-sm pt-3 md:text-base text-secondary mt-2 max-w-2xl">
             Our clients rely on us for consistent quality, timely service, and

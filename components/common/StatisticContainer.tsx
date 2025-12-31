@@ -2,11 +2,11 @@
 
 const StatisticContainer = () => {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 px-6 md:px-16 py-10 text-left">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-6 px-6 md:px-16 py-2 text-left">
 
       <div className="flex flex-col items-left md:items-center min-h-[110px]">
         <h3 className="text-primary text-4xl md:text-5xl font-bold leading-none">
-          25+
+          10+
         </h3>
         <p className="text-black text-sm md:text-lg mt-4 leading-tight">
           Years of Experience
@@ -18,13 +18,13 @@ const StatisticContainer = () => {
           500+
         </h3>
         <p className="text-black text-sm md:text-lg mt-4 leading-tight">
-          Active Customers
+          Active Clients
         </p>
       </div>
 
       <div className="flex flex-col items-left md:items-center min-h-[110px]">
         <h3 className="text-primary text-4xl md:text-5xl font-bold leading-none">
-          1200+
+          100+
         </h3>
         <p className="text-black text-sm md:text-lg mt-4 leading-tight">
           Products Offered
@@ -36,7 +36,7 @@ const StatisticContainer = () => {
           98%
         </h3>
         <p className="text-black text-sm md:text-lg mt-4 leading-tight">
-          Client Retention Rate
+          Retention Rate
         </p>
       </div>
 

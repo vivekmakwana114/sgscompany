@@ -16,28 +16,49 @@ const industriesList: IndustryItem[] = [
     id: 1,
     title: "Food & Beverages",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt consectetur adipiscing elit.",
+      "Certified food-grade chemicals from trusted suppliers Supplier of: Sodium Bicarbonate, Citric Acid Anhydrous, Glycerin",
     icon: "/assets/icon/food.svg",
   },
   {
     id: 2,
     title: "Pharmaceuticals",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt consectetur adipiscing elit.",
+      "High-purity chemicals for drug manufacturing and research Supplier of: Boric Acid, Citric Acid, Glycerin, Sodium Bicarbonate",
     icon: "/assets/icon/pharma.svg",
   },
   {
     id: 3,
-    title: "Cosmetics & Personal Care",
+    title: "Textiles & Dyeing",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt consectetur adipiscing elit.",
-    icon: "/assets/icon/cosmetics.svg",
+      "Specialty chemicals for fabric processing and coloring Supplier of: Acrylic Acid, Hydrogen Peroxide, processing chemicals",
+    icon: "/assets/icon/pharma.svg",
   },
   {
     id: 4,
+    title: "Water Treatment",
+    description:
+      "Complete chemical solutions for safe, clean water processing Supplier of: Bleaching Powder, Calcium Chloride, Hydrogen Peroxide",
+    icon: "/assets/icon/pharma.svg",
+  },
+  {
+    id: 5,
+    title: "Cosmetics & Personal Care",
+    description:
+      "Safe, certified ingredients for beauty and hygiene products Supplier of: Glycerin, Boric Acid, specialty cosmetic compounds",
+    icon: "/assets/icon/cosmetics.svg",
+  },
+  {
+    id: 6,
     title: "Detergents & Cleaning",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt consectetur adipiscing elit.",
+      "Quality ingredients for effective cleaning formulations Supplier of: SLS, Sodium Bicarbonate, Citric Acid",
+    icon: "/assets/icon/detergents.svg",
+  },
+  {
+    id: 7,
+    title: "Rubber & Plastics Manufacturing",
+    description:
+      "Essential compounds for polymer production and processing Supplier of: Zinc Oxide, Acrylic Acid, processing aids",
     icon: "/assets/icon/detergents.svg",
   },
 ];
@@ -51,7 +72,7 @@ export default function IndustryWeServe() {
 
   return (
     <section className="relative w-full overflow-hidden">
-      <div className="px-5 lg:px-12 py-12 lg:py-20 max-w-[1500px] mx-auto">
+      <div className="px-5 lg:px-12 py-8 lg:py-12 max-w-[1500px] mx-auto">
         <div className="flex items-start lg:items-center justify-between w-full">
           <div>
             <h5 className="font-heading text-primary text-sm tracking-wider font-medium mb-2">
@@ -69,11 +90,10 @@ export default function IndustryWeServe() {
               </p>
             </h5>
             <h2 className="font-heading text-black text-3xl max-w-lg font-semibold leading-relaxed mb-2">
-              Delivering Chemicals that Power Every Industry
+              Serving Industries Across India and the Globe
             </h2>
             <p className="font-desc text-secondary max-w-4xl mb-6">
-              We serve diverse industries with high-quality specialty chemicals,
-              ensuring reliable solutions for every sector.
+             As leading chemical exporters and suppliers in India, we provide specialized solutions for every sector.
             </p>
           </div>
 

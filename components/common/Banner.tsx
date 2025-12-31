@@ -63,8 +63,8 @@ export default function Banner({ slides }: { slides: Slide[] }) {
         className="object-cover"
       />
 
-      <div className="relative inset-0 flex items-center pt-[120px]">
-        <div className="max-w-7xl w-full px-6 md:px-12 lg:px-15">
+      <div className="relative inset-0 flex items-center pt-[80px] md:pt-[120px]">
+        <div className="max-w-7xl w-full px-4 md:px-8 lg:px-10 pt-6 md:pt-10 lg:pt-[50px]">
           <div className="max-w-4xl">
             <h1
               className={`font-heading font-medium text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-3 sm:mb-4 ${
@@ -139,22 +139,24 @@ export default function Banner({ slides }: { slides: Slide[] }) {
         </div>
       </div>
 
-      <div className="absolute bottom-4 sm:bottom-4 left-4 sm:left-auto right-auto sm:right-6 flex gap-2 sm:gap-3 z-20 ">
-        <button
-          onClick={prevSlide}
-          className="w-8 h-8 sm:w-10 sm:h-10 bg-white/20 hover:bg-white/30 transition text-white flex items-center justify-center rounded text-lg"
-          aria-label="Previous slide"
-        >
-          ←
-        </button>
-        <button
-          onClick={nextSlide}
-          className="w-8 h-8 sm:w-10 sm:h-10 bg-white/20 hover:bg-white/30 transition text-white flex items-center justify-center rounded text-lg"
-          aria-label="Next slide"
-        >
-          →
-        </button>
-      </div>
+      {slides.length > 1 && (
+        <div className="absolute bottom-4 sm:bottom-4 left-4 sm:left-auto right-auto sm:right-6 flex gap-2 sm:gap-3 z-20 ">
+          <button
+            onClick={prevSlide}
+            className="w-8 h-8 sm:w-10 sm:h-10 bg-white/20 hover:bg-white/30 transition text-white flex items-center justify-center rounded text-lg"
+            aria-label="Previous slide"
+          >
+            ←
+          </button>
+          <button
+            onClick={nextSlide}
+            className="w-8 h-8 sm:w-10 sm:h-10 bg-white/20 hover:bg-white/30 transition text-white flex items-center justify-center rounded text-lg"
+            aria-label="Next slide"
+          >
+            →
+          </button>
+        </div>
+      )}
 
       <QuoteModal
         open={quoteModalOpen}

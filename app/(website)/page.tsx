@@ -1,8 +1,6 @@
 "use client";
 import Banner from "@/components/common/Banner";
 import routes from "../routes";
-import Link from "next/link";
-import Image from "next/image";
 import StatisticContainer from "@/components/common/StatisticContainer";
 import AboutInfo from "@/components/common/AboutInfo";
 import IndustryWeServe from "@/components/others/IndustryWeServe";
@@ -18,21 +16,21 @@ export default function Home() {
   const homePageBanner = [
     {
       image: "/assets/banner/homePageBanner.png",
-      title: "Reliable Chemical Solutions for Every Industry",
+      title: "Leading Chemical Supplier in India",
       subtitle:
-        "SGS & Company is a trusted distributor of specialty and industrial chemicals, delivering quality, compliance, and on-time supply to businesses across India.",
-      buttonPrimary: "Get a Quote",
-      buttonSecondary: "Explore Products",
+        "Trusted chemical suppliers and manufacturers in India since 2016. We deliver quality industrial chemicals nationwide across India.",
+      buttonPrimary: "Request a Quote",
+      buttonSecondary: "Browse Our Products",
       buttonSecondaryTarget: routes?.products,
       titleColor: "text-white",
       buttonPrimaryAction: "openQuote",
       buttonSecondaryAction: "link",
     },
     {
-      image: "/assets/banner/wildNatureBanner.png",
-      title: "Premium Industrial Solutions",
-      subtitle: "We ensure quality, consistency, and reliability.",
-      buttonSecondary: "Explore Products",
+      image: "/assets/banner/homePageBanner_2.png",
+      title: "Reliable Chemical Exporters in India",
+      subtitle: "Exporting to Singapore, UAE, Kenya, Africa and more",
+      buttonSecondary: "Browse Our Products",
       titleColor: "text-white",
       buttonPrimaryAction: "openQuote",
       buttonSecondaryAction: "link",
@@ -46,25 +44,25 @@ export default function Home() {
     sectionLabel: "Who We Are",
     heading: (
       <>
-        Supplying Trust, Delivering <br /> Excellence
+       Your Trusted Chemical Supplier in India
       </>
     ),
     description:
-      "SGS & Company is a trusted distributor of specialty chemicals and raw materials, serving industries across India with unmatched reliability and quality. With decades of expertise, we have built a reputation for being more than just a supplier — we are a partner in our clients' growth. Our wide product portfolio, backed by strong global partnerships, ensures that businesses receive the right solutions, on time, every time.",
-    buttonText: "Explore more About Us →",
+      "SGS & Company is among the leading chemical suppliers in India, specializing in industrial and specialty chemicals for businesses nationwide. As authorized distributors for major chemical manufacturers in India, including Reliance Industries, GNFC, and GACL, we ensure you receive genuine, certified products. Whether you're looking for a Zinc Oxide supplier, Bleaching Powder supplier, or Sodium Bicarbonate supplier, we maintain extensive inventory to meet your demands.",
+    buttonText: "Learn more About Us →",
     buttonLink: routes?.about,
   };
 
   return (
     <>
       <div className="relative">
-        <Banner slides={[...homePageBanner]} />;
+        <Banner slides={[...homePageBanner]} />
         <AboutInfo data={aboutInfoData} />
         <StatisticContainer />
         <IndustryWeServe />
         <OurProduct
-          title="Specialty Chemicals for Every Need"
-          subtitle="From raw materials to advanced formulations, our product range delivers performance, quality, and reliability for all industries."
+          title="Popular Chemical Products from Top Suppliers in India"
+          subtitle="High-demand industrial chemicals with certifications and quality assurance"
         />
         <Partnership />
         <WhyChooseUs />
@@ -72,24 +70,6 @@ export default function Home() {
         <ContactForm />
         <InsightsUpdates />
         <CallToAction />
-
-        {/* Whatsapp floating icon */}
-        <Link
-          href="https://wa.me/919999999999"
-          target="_blank"
-          className="fixed z-50 flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2 bg-[#4BAE4F] text-white shadow-lg hover:bg-[#4BAE4F]/80 rounded-full transition bottom-4 right-4 md:bottom-28 md:right-6"
-        >
-          <Image
-            src="/assets/icon/whatsapp.svg"
-            alt="Whatsapp"
-            width={24}
-            height={24}
-            className="w-4 h-4 sm:w-5 sm:h-5"
-          />
-          <span className="hidden sm:inline text-sm font-medium">
-            Let&apos;s Connect
-          </span>
-        </Link>
       </div>
     </>
   );

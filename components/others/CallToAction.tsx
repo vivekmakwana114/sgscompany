@@ -28,12 +28,11 @@ export default function CallToAction() {
                 </p>
 
                 <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-white pb-4 md:pb-3">
-                  Looking for Reliable Chemical Supply Partners?
+                 Looking for Reliable Chemical Suppliers in India?
                 </h2>
 
                 <p className="font-body text-base md:text-lg text-white/95 pb-4 md:pb-6 max-w-3xl">
-                  Partner with SGS & Company for quality, trust, and on-time
-                  delivery across industries.
+                  As one of the top chemical suppliers in India with over 10+ years of experience, we have the inventory, expertise, and network to meet your requirements. Partner with us.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4">
@@ -42,7 +41,7 @@ export default function CallToAction() {
                     className="inline-flex items-center justify-center gap-2 bg-black hover:bg-black/50 text-white font-medium px-8 py-4 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl"
                   >
                     <span className="flex items-center gap-2">
-                      Get a Quote
+                      Request a Quote
                       <span className="flex">
                         <Image
                           src="/assets/icon/arrowRight.svg"

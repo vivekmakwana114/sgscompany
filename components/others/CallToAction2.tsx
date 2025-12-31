@@ -8,7 +8,7 @@ export default function CallToAction2() {
 
   return (
     <>
-      <section className="w-full bg-black py-10 px-4 md:px-10 md:py-20 lg:py-24 relative overflow-hidden">
+      <section className="w-full bg-black py-10 px-4 md:px-8 md:py-20 lg:py-24 relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-20 pointer-events-none"
           style={{
@@ -20,7 +20,7 @@ export default function CallToAction2() {
           }}
         ></div>
 
-        <div className="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
+        <div className="px-4 relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
           <div className="max-w-2xl">
             <h2 className="font-heading text-xl md:text-5xl font-bold text-white mb-6 leading-tight">
               Need Bulk Chemicals or

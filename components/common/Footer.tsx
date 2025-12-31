@@ -156,10 +156,10 @@ export default function Footer() {
                   />
                 </div>
                 <a
-                  href="tel:+9108079459575"
+                  href="tel:+919727710583"
                   className="text-sm text-white hover:text-primary transition-colors"
                 >
-                  +91-08079459575
+                  +91 9727710583
                 </a>
               </li>
               <li className="flex items-center gap-3">
@@ -173,10 +173,10 @@ export default function Footer() {
                   />
                 </div>
                 <a
-                  href="tel:+919727710583"
+                  href="tel:+919924404303"
                   className="text-sm text-white hover:text-primary transition-colors"
                 >
-                  +91-9727710583
+                  +91 9924404303
                 </a>
               </li>
               <li className="flex items-center gap-3">
@@ -196,7 +196,7 @@ export default function Footer() {
                   sales@sgscompany.in
                 </a>
               </li>
-              <li className="flex items-center gap-3">
+              {/* <li className="flex items-center gap-3">
                 <div className="w-5 h-5 flex items-center justify-center shrink-0">
                   <Image
                     width={20}
@@ -207,7 +207,7 @@ export default function Footer() {
                   />
                 </div>
                 <span className="text-sm text-white">Mr. Sanjay Rupala</span>
-              </li>
+              </li> */}
               <li className="flex items-start gap-3">
                 <div className="w-5 h-5 flex items-center justify-center shrink-0 mt-1">
                   <Image
@@ -219,10 +219,10 @@ export default function Footer() {
                   />
                 </div>
                 <p className="text-sm text-white leading-relaxed">
-                  A2/57, Shreeji Vila Duplex 1,
+                  212, K10 GRAND,
                   <br />
-                  Near Vaikunth 2, New VIP Road, Sayajigunj, Vadodara - 390018,
-                  Gujarat, India
+                  B/H Atlantis K10, Sarabhai Campus, Alkapuri Road, Vadodara,
+                  Gujarat - 390007, India
                 </p>
               </li>
             </ul>
@@ -241,14 +241,18 @@ export default function Footer() {
               </p>
               <span className="hidden lg:inline text-secondary">|</span>
               <p className="text-[10px] md:text-sm text-secondary font-medium">
-                <span className="text-[10px] md:text-sm">Design and Develop by{" "}</span>
+                <span className="text-[10px] md:text-sm">
+                  Design and Develop by{" "}
+                </span>
                 <a
                   href="https://invennico.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:text-primary/80 font-medium transition-colors"
                 >
-                  <span className="text-[9px] md:text-sm">INVENNICO TECHNOLOGIES PVT LTD</span>
+                  <span className="text-[9px] md:text-sm">
+                    INVENNICO TECHNOLOGIES PVT LTD
+                  </span>
                 </a>
               </p>
             </div>

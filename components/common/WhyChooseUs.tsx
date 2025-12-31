@@ -39,27 +39,27 @@ export default function WhyChooseUs() {
   const features = [
     {
       icon: "/assets/icon/trusted-expertise.svg",
-      title: "Trusted Expertise",
+      title: "Technical Expertise",
       description:
-        "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam",
+        "Our team understands industrial chemistry. Get expert advice on product selection, handling, safety protocols, and application for your specific needs.",
     },
     {
       icon: "/assets/icon/on-time-delivery.svg",
-      title: "On-Time Delivery",
+      title: "Certified Quality Standards",
       description:
-        "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam",
+        "As authorized dealers of India's top chemical manufacturers, every product meets national and international quality specifications with proper documentation.",
     },
     {
       icon: "/assets/icon/quality-assurance.svg",
-      title: "Quality Assurance",
+      title: "Competitive Pricing",
       description:
-        "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam",
+        "Direct relationships with bulk chemical manufacturers in India mean better prices for you without compromising quality or service standards.",
     },
     {
       icon: "/assets/icon/sustainable-approach.svg",
-      title: "Sustainable Approach",
+      title: "Comprehensive Support",
       description:
-        "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam",
+        "From initial inquiry to after-sales service, we're here to support your operations. Many clients have partnered with us for over a decade.",
     },
   ];
 
@@ -79,11 +79,11 @@ export default function WhyChooseUs() {
           </span>
         </p>
         <h2 className="font-heading text-black text-3xl md:text-4xl font-bold mb-3 mt-2">
-          Your Trusted Chemical Partner
+          Your Trusted Chemical Suppliers in India
         </h2>
         <p className="font-desc text-secondary max-w-3xl mb-10">
-          At SGS & Company, we go beyond supplying chemicals—we deliver
-          reliability, quality, and value that power your growth.
+          At SGS & Company, we go beyond supplying chemicals - we deliver
+          reliability, quality and value that power your growth.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -110,21 +110,17 @@ export default function WhyChooseUs() {
                 </div>
               </div>
               <h3 className="font-heading text-black text-lg font-bold mb-3">
-                Global Network
+                Extensive Stock & Reliable Logistic Network
               </h3>
               <p className="font-desc text-secondary text-sm leading-relaxed mb-6">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                enim ad minim veniam. Lorem ipsum dolor sit amet, consectetur
-                adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                dolore magna aliqua.
+                Unlike many chemical exporters in India, we maintain a large
+                inventory across multiple facilities, ensuring immediate
+                availability from single drums to bulk orders. 
                 <br />
                 <br />
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                enim ad minim veniam. Lorem ipsum dolor sit amet, consectetur
-                adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                dolore magna aliqua.
+                Backed by a
+                strong logistics network, we deliver safely, securely packaged,
+                and on schedule - whether in India or anywhere across the globe.
               </p>
             </div>
             <button
