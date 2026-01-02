@@ -20,13 +20,12 @@ export default function FounderMessage() {
             </span>
           </div>
 
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-black mb-6 leading-tight">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-black mb-4 leading-tight">
             A Message from Our Founder
           </h2>
 
           <p className="font-desc text-secondary text-base md:text-lg">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            A note on our purpose, principles, and promise to our clients.
           </p>
         </div>
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start">
@@ -74,7 +73,7 @@ export default function FounderMessage() {
                 <h4 className="font-heading text-xl font-bold text-black">
                   Mr. Sanjay Rupala
                 </h4>
-                <p className="font-desc text-secondary text-sm pt-2 md:pt-6">
+                <p className="font-desc text-secondary text-sm pt-2 md:pt-4">
                   Founder & Director, SGS & Company
                 </p>
               </div>

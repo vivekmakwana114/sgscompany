@@ -42,7 +42,7 @@ export default function ProductCard({
               {description.map((item, index) => (
                 <p
                   key={index}
-                  className="text-[14px] text-secondary leading-tight line-clamp-2"
+                  className="text-[14px] text-secondary leading-tight line-clamp-6"
                 >
                   {item}
                 </p>

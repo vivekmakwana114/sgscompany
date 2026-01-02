@@ -18,13 +18,13 @@ export default function LegalSection({
   bullets,
 }: LegalSectionProps) {
   return (
-    <div className="mb-8">
-      <h2 className="text-xl md:text-2xl font-semibold mb-4 text-black">
+    <div className="mb-6">
+      <h2 className="text-xl md:text-2xl font-semibold mb-2 text-black">
         {heading}
       </h2>
 
       {paragraphs?.map((para, i) => (
-        <p key={i} className="text-secondary leading-relaxed mb-4 text-[15px]">
+        <p key={i} className="text-secondary leading-relaxed mb-2 text-[15px]">
           {para}
         </p>
       ))}

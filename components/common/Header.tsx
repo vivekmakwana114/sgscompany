@@ -53,8 +53,6 @@ export default function Header() {
       ? "text-white hover:text-white/80"
       : "text-secondary hover:text-primary";
 
-  const showDarkLogo = !(isHome && !scrolled);
-
   return (
     <header
       className={`${headerClasses} w-full fixed top-0 left-0 z-50 transition-colors duration-300`}
@@ -62,11 +60,7 @@ export default function Header() {
       <div className="w-full flex items-center justify-between px-6 md:px-16 h-14 md:h-16 lg:gap-10 xl:gap-16">
         <Link href={routes?.home} className="flex-1 flex items-center">
           <Image
-            src={
-              showDarkLogo
-                ? "/assets/icon/logo_dark.svg"
-                : "/assets/icon/logo_white.svg"
-            }
+            src="/assets/icon/logo_dark.svg"
             alt="Company Logo"
             width={200}
             height={200}

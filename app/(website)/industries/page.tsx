@@ -17,14 +17,14 @@ const industriesPageBanner = [
     buttonPrimaryTarget: "industry-section",
 
   },
-  {
-    image: "/assets/banner/wildNatureBanner.png",
-    title: "Premium Industrial Solutions",
-    subtitle: "We ensure quality, consistency, and reliability.",
-    buttonPrimary: "View Industry Solutions",
-    buttonPrimaryAction: "scrollTo",
-    buttonPrimaryTarget: "industry-section",
-  }
+  // {
+  //   image: "/assets/banner/wildNatureBanner.png",
+  //   title: "Premium Industrial Solutions",
+  //   subtitle: "We ensure quality, consistency, and reliability.",
+  //   buttonPrimary: "View Industry Solutions",
+  //   buttonPrimaryAction: "scrollTo",
+  //   buttonPrimaryTarget: "industry-section",
+  // }
 ] as const;
 const IndustriesMainPage = () => {
   return (

@@ -23,17 +23,17 @@ const productPageBanner = [
     buttonPrimaryTarget: "products-section",
     buttonSecondaryAction: "openQuote",
   },
-  {
-    image: "/assets/banner/wildNatureBanner.png",
-    title: "Premium Industrial Solutions",
-    subtitle: "We ensure quality, consistency, and reliability.",
-    buttonPrimary: "View All Products",
-    buttonSecondary: "Get a Quote",
-    buttonSecondaryTarget: routes?.products,
-    buttonPrimaryAction: "scrollTo",
-    buttonPrimaryTarget: "products-section",
-    buttonSecondaryAction: "openQuote",
-  },
+  // {
+  //   image: "/assets/banner/wildNatureBanner.png",
+  //   title: "Premium Industrial Solutions",
+  //   subtitle: "We ensure quality, consistency, and reliability.",
+  //   buttonPrimary: "View All Products",
+  //   buttonSecondary: "Get a Quote",
+  //   buttonSecondaryTarget: routes?.products,
+  //   buttonPrimaryAction: "scrollTo",
+  //   buttonPrimaryTarget: "products-section",
+  //   buttonSecondaryAction: "openQuote",
+  // },
 ] as const;
 
 const ProductMainPage = () => {

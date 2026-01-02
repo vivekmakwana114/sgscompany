@@ -149,10 +149,10 @@ export default function ContactForm() {
               We&apos;re here to help You
             </h2>
             <p className="text-sm md:text-base text-secondary mb-8 ">
-              Stay connected with us for quick support.
+              Please include your company name, contact number, required chemicals, quantities, and delivery location to ensure a faster response.
             </p>
 
-            <div className="space-y-6 mb-8 mt-10 md:mt-52">
+            <div className="space-y-6 mb-8 mt-10 md:mt-48">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 flex items-center justify-center rounded-lg shrink-0">
                   <Image
@@ -166,7 +166,7 @@ export default function ContactForm() {
                 <div>
                   <p className="text-sm text-secondary mb-1">Call on</p>
                   <p className="text-lg font-semibold text-black">
-                    +91-01807945957S
+                    +91 9727710583
                   </p>
                 </div>
               </div>
@@ -204,8 +204,8 @@ export default function ContactForm() {
                     Our Site Location
                   </p>
                   <p className="text-base font-semibold text-black">
-                    A2/57, Shreeji Vila Duplex 1, Near Vaikunth-2, New VIP Road,
-                    Sayajigunj, Vadodara - 390018, Gujarat, India
+                    212, K10 GRAND, B/H Atlantis K10, Sarabhai Campus, Alkapuri
+                    Road, Vadodara, Gujarat - 390007, India
                   </p>
                 </div>
               </div>
