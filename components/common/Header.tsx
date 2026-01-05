@@ -57,7 +57,7 @@ export default function Header() {
     <header
       className={`${headerClasses} w-full fixed top-0 left-0 z-50 transition-colors duration-300`}
     >
-      <div className="w-full flex items-center justify-between px-6 md:px-16 h-14 md:h-16 lg:gap-10 xl:gap-16">
+      <div className="w-full flex items-center justify-between px-4 md:px-10 h-14 md:h-16 lg:gap-10 xl:gap-16">
         <Link href={routes?.home} className="flex-1 flex items-center">
           <Image
             src="/assets/icon/logo_dark.svg"
